@@ -1,0 +1,152 @@
+---
+import { Image } from 'astro:assets';
+import consultoria from '../assets/consultoria.avif';
+import costs from '../assets/costs.avif';
+import Chips from './Chips.astro';
+---
+
+<section class="sec" id="projetos">
+  <div class="p-hwrap">
+    <div class="p-sticky">
+      <div class="wrap"><h2>Projetos</h2></div>
+      <div class="projs">
+        <article class="proj">
+          <span class="n">01</span>
+          <div>
+            <h3>Sistema de Indicações | Faculdade Uniguaçu</h3>
+            <p>Sistema web desenvolvido para automatizar o programa de indicação de alunos da instituição. A aplicação organiza todo o processo, desde o registro de uma indicação à matrícula.</p>
+            <Chips items={['React', 'Node.js', 'Express', 'PostgreSQL']} />
+          </div>
+          <figure class="media" aria-label="Ilustração: fluxo de indicação, contato via WhatsApp, matrícula e desconto">
+            <svg viewBox="0 0 480 300" aria-hidden="true">
+              <rect class="i-bg" x="28" y="24" width="424" height="252" rx="12"/><rect class="i-bd" x="28.5" y="24.5" width="423" height="251" rx="12"/>
+              <path class="i-dash" d="M120 110 H360 M360 110 C420 110 420 190 360 190 H120" stroke-width="2"/>
+              <g transform="translate(60 80)"><rect class="i-box" width="120" height="60" rx="14"/><rect class="i-bd" x=".5" y=".5" width="119" height="59" rx="14"/><text class="i-mono" x="16" y="22">01</text><text class="i-txt" x="16" y="42">Indicação</text></g>
+              <g transform="translate(300 80)"><rect class="i-box" width="120" height="60" rx="14"/><rect class="i-bd" x=".5" y=".5" width="119" height="59" rx="14"/><text class="i-mono" x="16" y="22">02</text><text class="i-txt" x="16" y="42">WhatsApp</text></g>
+              <g transform="translate(300 160)"><rect class="i-box" width="120" height="60" rx="14"/><rect class="i-bd" x=".5" y=".5" width="119" height="59" rx="14"/><text class="i-mono" x="16" y="22">03</text><text class="i-txt" x="16" y="42">Matrícula</text></g>
+              <g transform="translate(60 160)"><rect class="i-box" width="120" height="60" rx="14"/><rect class="i-soft" width="120" height="60" rx="14"/><rect class="i-acc-s" x=".5" y=".5" width="119" height="59" rx="14" stroke-opacity=".6"/><text class="i-mono" x="16" y="22">04</text><text class="i-txt" x="16" y="42">Desconto</text></g>
+              <circle class="i-dot" cx="240" cy="110" r="5"><animate attributeName="cx" values="180;300" dur="2.4s" repeatCount="indefinite"/><animate attributeName="r" values="0;5;5;0" keyTimes="0;.15;.85;1" dur="2.4s" repeatCount="indefinite"/></circle>
+              <circle class="i-dot" cx="240" cy="190" r="5"><animate attributeName="cx" values="300;180" dur="2.4s" repeatCount="indefinite"/><animate attributeName="r" values="0;5;5;0" keyTimes="0;.15;.85;1" dur="2.4s" repeatCount="indefinite"/></circle>
+            </svg>
+          </figure>
+        </article>
+        <article class="proj">
+          <span class="n">02</span>
+          <div>
+            <h3>Landing pages | Faculdade Uniguaçu</h3>
+            <p>Desenvolvimento e manutenção de landing pages para cursos de pós-graduação. O trabalho envolve a implementação de interfaces, integrações com ferramentas externas e otimizações voltadas à performance, SEO e captação de leads.</p>
+            <Chips items={['HTML', 'CSS', 'JavaScript', 'WordPress', 'Webflow']} />
+          </div>
+          <figure class="media" aria-label="Ilustração: estrutura genérica de landing page com formulário de captação">
+            <svg viewBox="0 0 480 300" aria-hidden="true">
+              <rect class="i-bg" x="28" y="24" width="424" height="252" rx="12"/><rect class="i-bd" x="28.5" y="24.5" width="423" height="251" rx="12"/>
+              <circle class="i-ln2" cx="46" cy="42" r="4"/><circle class="i-ln2" cx="60" cy="42" r="4"/><circle class="i-ln2" cx="74" cy="42" r="4"/>
+              <rect class="i-ln" x="96" y="37" width="180" height="10" rx="5"/>
+              <rect class="i-ln" x="28" y="60" width="424" height="1"/>
+              <rect class="i-ln2" x="52" y="88" width="190" height="16" rx="4"/><rect class="i-ln2" x="52" y="112" width="150" height="16" rx="4"/>
+              <rect class="i-ln" x="52" y="142" width="200" height="7" rx="3.5"/><rect class="i-ln" x="52" y="156" width="176" height="7" rx="3.5"/><rect class="i-ln" x="52" y="170" width="188" height="7" rx="3.5"/>
+              <rect class="i-acc" x="52" y="194" width="108" height="30" rx="8"/><text class="i-dark" x="106" y="213" text-anchor="middle">Inscreva-se</text>
+              <rect class="i-soft" x="282" y="80" width="146" height="160" rx="10"/><rect class="i-acc-s" x="282.5" y="80.5" width="145" height="159" rx="10" stroke-opacity=".4"/>
+              <rect class="i-ln2" x="298" y="98" width="80" height="8" rx="4"/>
+              <rect class="i-ln" x="298" y="118" width="114" height="20" rx="5"/><rect class="i-ln" x="298" y="146" width="114" height="20" rx="5"/><rect class="i-ln" x="298" y="174" width="114" height="20" rx="5"/>
+              <rect class="i-acc" x="298" y="204" width="114" height="22" rx="6"/>
+              <g transform="translate(52 248)"><circle class="i-acc-s" cx="8" cy="8" r="7" stroke-width="2"/><text class="i-mono" x="22" y="12">PERFORMANCE</text><circle class="i-acc-s" cx="140" cy="8" r="7" stroke-width="2"/><text class="i-mono" x="154" y="12">SEO</text></g>
+            </svg>
+          </figure>
+        </article>
+        <article class="proj">
+          <span class="n">03</span>
+          <div>
+            <h3>Aplicativo de consultoria fitness</h3>
+            <p>Aplicativo mobile voltado à gestão de consultorias fitness, reunindo alunos, treinadores e nutricionistas em um único ambiente. A proposta é facilitar o acompanhamento de treinos, alimentação e evolução dos alunos.</p>
+            <Chips items={['React Native', 'Expo', 'TypeScript', 'Supabase']} />
+          </div>
+          <figure class="media phone-frame">
+            <Image class="shot phone" src={consultoria} width={220} densities={[1, 2]} format="avif" loading="lazy" alt="Tela inicial do app: treino do dia e checklist de refeições" />
+          </figure>
+        </article>
+        <article class="proj">
+          <span class="n">04</span>
+          <div>
+            <h3>Costs</h3>
+            <p>Aplicação web para gerenciamento de projetos e controle de custos, desenvolvida como projeto de estudo. Foi construída sem a utilização de ferramentas de IA, desde a implementação das interfaces até a lógica da aplicação.</p>
+            <Chips items={['React', 'Tailwind CSS']} />
+          </div>
+          <figure class="media">
+            <Image class="shot wide" src={costs} format="avif" loading="lazy" alt="Página inicial do Costs com botão Criar projeto" />
+          </figure>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* Scroll horizontal travado: a seção fica presa (sticky) e o scroll vertical move o trilho de lado */
+  .p-hwrap { height: calc(var(--n, 4) * 85vh); }
+  .p-sticky { position: sticky; top: 0; height: 100vh; overflow: hidden; display: flex; flex-direction: column; justify-content: center; }
+  .p-sticky h2 { margin-bottom: 28px; }
+  /* Recuo esquerdo alinhado ao .wrap (máx. 1320px centralizado) */
+  .projs { --gut: max(clamp(16px, 4vw, 56px), calc((100vw - 1320px) / 2 + 56px)); display: flex; gap: 24px; will-change: transform; padding: 8px 0 0 var(--gut); }
+  .projs::after { content: ""; flex: 0 0 calc(var(--gut) - 24px); }
+  .proj { flex: 0 0 min(520px, 60vw, calc((100vh - 420px) * 1.25)); display: flex; flex-direction: column; gap: 20px; padding-top: 24px; border-top: 2px solid rgba(var(--acc-rgb),.5); }
+  .proj .media { order: -1; }
+  .proj .n { font: 500 13px/1 var(--mono); color: var(--acc); }
+  .proj h3 { margin: 0 0 12px; font: 800 clamp(1.6rem, 3vw, 2.4rem)/1 var(--fd); letter-spacing: -.04em; transition: color .3s; }
+  .proj:hover h3 { color: var(--acc); }
+  .proj p { margin: 0 0 20px; color: var(--muted); max-width: 52ch; }
+  .media { margin: 0; aspect-ratio: 16 / 10; border-radius: 18px; background: var(--card); border: 1px solid rgba(255,255,255,.07); overflow: hidden; display: grid; place-items: center; transition: border-color .3s, transform .4s cubic-bezier(.2,.8,.2,1); }
+  .proj:hover .media { border-color: rgba(var(--acc-rgb),.35); transform: translateY(-4px); }
+  .media svg { width: 100%; height: 100%; display: block; }
+  /* Prints reais dos projetos pessoais */
+  .shot { display: block; border: 1px solid rgba(255,255,255,.12); box-shadow: 0 24px 60px rgba(0,0,0,.5); transition: transform .5s cubic-bezier(.2,.8,.2,1); }
+  /* Celular com ~220px de largura, surgindo de baixo; o rodapé fica cortado pelo card */
+  .media.phone-frame { place-items: start center; padding-top: 28px; }
+  .shot.phone { width: 220px; max-width: 70%; height: auto; aspect-ratio: 878 / 1600; border-radius: 24px; }
+  .proj:hover .shot.phone { transform: translateY(-10px); }
+  .shot.wide { width: 86%; height: auto; aspect-ratio: 1332 / 750; border-radius: 10px; }
+  .proj:hover .shot.wide { transform: scale(1.02); }
+  /* Ilustrações: painel claro dentro do card escuro (projetos sem print) */
+  .i-bg { fill: #f5f5f3; } .i-box { fill: #fff; } .i-bd { fill: none; stroke: rgba(14,14,15,.14); }
+  .i-ln { fill: rgba(14,14,15,.08); } .i-ln2 { fill: rgba(14,14,15,.18); }
+  .i-acc { fill: var(--acc); } .i-acc-s { fill: none; stroke: #5d8f00; }
+  .i-soft { fill: rgba(var(--acc-rgb),.28); } .i-dash { fill: none; stroke: #7fae1f; stroke-dasharray: 4 6; }
+  .i-dot { fill: #4d7a00; }
+  .i-txt { fill: #0e0e0f; font: 600 13px var(--fb); } .i-mono { fill: #6b6b72; font: 500 10px var(--mono); letter-spacing: .08em; }
+  .i-dark { fill: #0e0e0f; font: 700 12px var(--fb); }
+
+  @media (max-width: 900px) {
+    /* Celular/tablet: sem trava, projetos empilhados na vertical */
+    .p-hwrap { height: auto; }
+    .p-sticky { position: static; height: auto; overflow: visible; }
+    .projs { flex-direction: column; gap: 48px; transform: none !important; padding-right: var(--gut); }
+    .projs::after { display: none; }
+    .proj { flex: none; }
+  }
+  @media (max-width: 620px) {
+    .proj { gap: 14px; }
+  }
+</style>
+
+<script>
+  /* Projetos: progresso vertical dentro do .p-hwrap vira deslocamento horizontal do trilho */
+  const hwrap = document.querySelector<HTMLElement>('.p-hwrap')!;
+  const track = document.querySelector<HTMLElement>('.projs')!;
+  hwrap.style.setProperty('--n', String(track.querySelectorAll('.proj').length));
+  let ticking = false;
+  const onScroll = () => {
+    if (ticking) return; ticking = true;
+    requestAnimationFrame(() => {
+      ticking = false;
+      if (innerWidth <= 900) return;
+      const hr = hwrap.getBoundingClientRect();
+      const span = hr.height - innerHeight;
+      const hp = span > 0 ? Math.min(1, Math.max(0, -hr.top / span)) : 0;
+      const max = Math.max(0, track.scrollWidth - track.clientWidth);
+      track.style.transform = `translateX(${-hp * max}px)`;
+    });
+  };
+  addEventListener('scroll', onScroll, { passive: true });
+  addEventListener('resize', onScroll);
+  onScroll();
+</script>

@@ -1,0 +1,92 @@
+---
+import portrait from '../assets/portrait.avif';
+import { Image } from 'astro:assets';
+---
+
+<section class="wrap sec" id="sobre">
+  <h2>Sobre mim</h2>
+  <p class="kicker">Olá, eu sou o Gustavo!</p>
+  <div class="about-grid">
+    <div class="about">
+      <p>Desde criança, sempre gostei muito de computadores, jogos e números. Aos 13 anos, comecei a explorar o desenvolvimento de jogos, criando meus próprios sprites e experimentando com programação. Foi por esse caminho que tive meus primeiros contatos com desenvolvimento e arte digital.</p>
+      <p>A matemática também sempre fez parte dos meus interesses. Durante a escola, participei de diversas olimpíadas acadêmicas, conquistando duas medalhas na OBMEP e uma medalha de ouro na Olimpíada Brasileira de Matemática Financeira. Também participei do Programa de Iniciação Científica Jr.</p>
+      <p>Com o tempo, meu interesse por programação foi além dos jogos. Embora ainda gostasse muito dessa área, comecei a perceber que o desenvolvimento web oferecia possibilidades mais amplas de aplicação e um caminho profissional mais viável. Foi assim que passei a direcionar meus estudos para o desenvolvimento de sistemas e aplicações.</p>
+      <p>Hoje, curso Análise e Desenvolvimento de Sistemas na Universidade de Caxias do Sul e trabalho profissionalmente como desenvolvedor. No dia a dia, tenho contato com diferentes projetos e tecnologias, participando tanto do desenvolvimento de aplicações quanto de soluções voltadas à automação e otimização de processos.</p>
+      <p>Gosto de entender como as coisas funcionam, experimentar novas tecnologias e encontrar maneiras de resolver problemas por meio da programação. Atualmente, também tenho explorado cada vez mais o desenvolvimento fullstack, aplicações mobile e as possibilidades da inteligência artificial no desenvolvimento de software.</p>
+    </div>
+    <figure class="portrait">
+      <Image src={portrait} alt="Retrato de Gustavo" width={240} densities={[1, 2]} format="avif" loading="lazy" decoding="async" />
+      <i aria-hidden="true"></i><i aria-hidden="true"></i>
+    </figure>
+  </div>
+</section>
+
+<style>
+  /* Sobre: véu escuro com bordas em fade, para a grade não atrapalhar a leitura */
+  #sobre { position: relative; isolation: isolate; }
+  #sobre::before {
+    content: ""; position: absolute; z-index: -1; top: -96px; bottom: 24px; left: 0; width: min(100%, 1280px);
+    background: rgba(14,14,15,.82);
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 70%, transparent), linear-gradient(transparent, #000 18%, #000 82%, transparent);
+    -webkit-mask-composite: source-in;
+    mask-image: linear-gradient(90deg, transparent, #000 8%, #000 70%, transparent), linear-gradient(transparent, #000 18%, #000 82%, transparent);
+    mask-composite: intersect;
+  }
+
+  /* Sobre: texto corrido com linha que acende no scroll */
+  .about { position: relative; max-width: 808px; padding-left: 48px; }
+  .about::before, .about::after { content: ""; position: absolute; left: 7px; top: 8px; width: 2px; border-radius: 2px; }
+  .about::before { bottom: 8px; background: rgba(255,255,255,.1); }
+  .about::after { height: calc(var(--p, 0) * (100% - 16px)); background: var(--acc); box-shadow: 0 0 18px rgba(var(--acc-rgb),.5); }
+  .about p { margin: 0 0 22px; color: var(--muted); font-size: 19px; line-height: 1.7; }
+  .about p:last-child { margin-bottom: 0; }
+  /* Parágrafos crescem conforme a barra passa por eles (--q: 0..1 por parágrafo) */
+  .about p { --q: 0; opacity: calc(.18 + var(--q) * .82); transform: translateY(calc((1 - var(--q)) * 14px)) scale(calc(.94 + var(--q) * .06)); transform-origin: left top; will-change: transform, opacity; }
+
+  /* Sobre: retrato à direita, pequeno (foto de baixa resolução), fixo enquanto o texto rola */
+  .about-grid { display: grid; grid-template-columns: minmax(0, 808px) 240px; gap: clamp(40px, 7vw, 112px); align-items: start; }
+  .portrait { isolation: isolate; position: sticky; top: 96px; margin: 8px 0 0; width: 240px; aspect-ratio: 1080 / 1330; }
+  .portrait img { position: relative; z-index: 1; display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 18px; border: 1px solid rgba(255,255,255,.12); filter: grayscale(1) contrast(1.08) brightness(.92); box-shadow: 0 24px 60px rgba(0,0,0,.5); }
+  /* Moldura deslocada em verde-limão atrás da foto */
+  .portrait::before { content: ""; position: absolute; inset: 0; transform: translate(14px, 14px); border: 1px solid rgba(var(--acc-rgb),.55); border-radius: 18px; box-shadow: 0 0 24px rgba(var(--acc-rgb),.12); }
+  /* Cantoneiras de mira nos cantos opostos */
+  .portrait i { position: absolute; z-index: 2; width: 18px; height: 18px; border: 2px solid var(--acc); pointer-events: none; }
+  .portrait i:nth-of-type(1) { top: -10px; left: -10px; border-right: 0; border-bottom: 0; border-top-left-radius: 6px; }
+  .portrait i:nth-of-type(2) { bottom: -10px; right: -10px; border-left: 0; border-top: 0; border-bottom-right-radius: 6px; }
+  /* Grade de pontos ao fundo, saindo pela lateral */
+  .portrait::after { content: ""; position: absolute; z-index: -1; top: -28px; right: -36px; width: 120px; height: 140px; background-image: radial-gradient(rgba(var(--acc-rgb),.35) 1.2px, transparent 1.4px); background-size: 12px 12px; -webkit-mask-image: linear-gradient(225deg, #000, transparent 75%); mask-image: linear-gradient(225deg, #000, transparent 75%); }
+
+  @media (max-width: 900px) {
+    .about-grid { grid-template-columns: 1fr; gap: 48px; }
+    .portrait { position: relative; top: auto; order: -1; width: 180px; margin: 0 0 0 10px; }
+  }
+  @media (max-width: 620px) {
+    .about { padding-left: 32px; }
+  }
+</style>
+
+<script>
+  /* Linha do Sobre acende conforme o scroll */
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const about = document.querySelector<HTMLElement>('.about')!;
+  const aboutPs = [...about.querySelectorAll<HTMLElement>('p')];
+  let ticking = false;
+  const onScroll = () => {
+    if (ticking) return; ticking = true;
+    requestAnimationFrame(() => {
+      ticking = false;
+      const r = about.getBoundingClientRect();
+      const p = reduce ? 1 : Math.min(1, Math.max(0, (innerHeight * .6 - r.top) / r.height));
+      about.style.setProperty('--p', p.toFixed(3));
+      /* Ponta da barra (coords locais do .about) dita o crescimento de cada parágrafo */
+      const tip = 8 + p * (r.height - 16);
+      for (const el of aboutPs) {
+        const q = Math.min(1, Math.max(0, (tip - el.offsetTop + 24) / (el.offsetHeight * .5)));
+        el.style.setProperty('--q', q.toFixed(3));
+      }
+    });
+  };
+  addEventListener('scroll', onScroll, { passive: true });
+  addEventListener('resize', onScroll);
+  onScroll();
+</script>

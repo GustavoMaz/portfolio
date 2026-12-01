@@ -1,0 +1,25 @@
+---
+const links = [
+  { href: '#projetos', label: 'Projetos' },
+  { href: '#stack', label: 'Stack' },
+  { href: '#sobre', label: 'Sobre' },
+  { href: '#experiencia', label: 'Experiência' },
+  { href: '#contato', label: 'Contato' },
+];
+---
+
+<nav class="wrap nav" aria-label="Principal">
+  <a class="logo" href="#topo">gm<span>.</span></a>
+  {links.map((l) => <a href={l.href}>{l.label}</a>)}
+</nav>
+
+<style>
+  .nav { display: flex; align-items: center; gap: 28px; padding-block: 26px; font-size: 15px; }
+  .logo { font: 800 20px/1 var(--fd); letter-spacing: -.04em; margin-right: auto; text-decoration: none; }
+  .logo span { color: var(--acc); }
+  .nav a:not(.logo) { text-decoration: none; color: var(--muted); }
+  .nav a:not(.logo):hover { color: var(--fg); }
+  @media (max-width: 900px) {
+    .nav a:not(.logo) { display: none; }
+  }
+</style>

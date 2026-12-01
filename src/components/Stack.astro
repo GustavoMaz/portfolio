@@ -1,0 +1,42 @@
+---
+const groups = [
+  { title: 'Frontend', items: ['React', 'Next.js', 'Angular', 'TypeScript', 'JavaScript', 'HTML', 'CSS'] },
+  { title: 'Backend', items: ['Node.js', 'Express', 'PHP'] },
+  { title: 'Banco de dados', items: ['PostgreSQL', 'MySQL', 'Supabase'] },
+  { title: 'Ferramentas e práticas', items: ['Git', 'SEO & Performance', 'AI-assisted Development', 'Harness Engineering'] },
+];
+---
+
+<section class="wrap sec" id="stack">
+  <h2>Stack</h2>
+  <p class="kicker">Tecnologias e ferramentas</p>
+  <div class="stack-intro">
+    <p>Ao longo dos meus estudos e projetos, tive contato com diferentes tecnologias e ferramentas. Hoje, tenho maior familiaridade com o desenvolvimento frontend, mas também trabalho com backend, bancos de dados e integrações.</p>
+  </div>
+  <div class="stack">
+    {groups.map((g) => (
+      <div class="card">
+        <h3>{g.title}</h3>
+        <ul>{g.items.map((i) => <li>{i}</li>)}</ul>
+      </div>
+    ))}
+  </div>
+</section>
+
+<style>
+  .stack-intro { margin: 0 0 40px; max-width: 64ch; }
+  .stack-intro p { margin: 0 0 12px; color: var(--muted); font-size: 18px; line-height: 1.6; }
+  .stack-intro p:last-child { margin-bottom: 0; }
+  .stack { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .stack .card { position: relative; overflow: hidden; border-top: 2px solid var(--acc); background: linear-gradient(180deg, rgba(var(--acc-rgb),.07), transparent 55%), var(--card); transition: border-color .3s, box-shadow .3s, transform .3s; }
+  .stack .card:hover { border-color: rgba(var(--acc-rgb),.45); border-top-color: var(--acc); box-shadow: 0 0 32px rgba(var(--acc-rgb),.12); transform: translateY(-4px); }
+  .stack h3 { font: 700 22px/1 var(--fd); letter-spacing: -.02em; margin: 0 0 18px; color: var(--acc); }
+  .stack ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  .stack li { padding-top: 10px; border-top: 1px solid rgba(var(--acc-rgb),.14); font-size: 16px; }
+  @media (max-width: 1000px) {
+    .stack { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 620px) {
+    .stack { grid-template-columns: 1fr; }
+  }
+</style>

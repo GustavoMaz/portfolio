@@ -1,0 +1,68 @@
+---
+const email = 'gmazurkiewitz@gmail.com';
+const links = [
+  { href: 'https://www.linkedin.com/in/gustavo-mazurkiewitz-665058301/', label: 'LinkedIn ↗' },
+  { href: 'https://github.com/GustavoMaz', label: 'GitHub ↗' },
+  { href: 'https://wa.me/5551997775860', label: 'WhatsApp ↗' },
+];
+---
+
+<section class="wrap contact" id="contato">
+  <h2>Vamos conversar?</h2>
+  <div class="intro">
+    <p>Gosto de conhecer novas ideias e projetos que envolvam tecnologia. Se você tem algo em mente, quer desenvolver uma solução ou simplesmente trocar uma ideia, fique à vontade para entrar em contato.</p>
+  </div>
+  <a class="mail" href={`mailto:${email}`}>{email}</a>
+  <div class="ctas">
+    <button class="btn" type="button" data-copy={email}>Copiar e-mail</button>
+    {links.map((l) => <a class="btn ghost" href={l.href} target="_blank" rel="noopener">{l.label}</a>)}
+  </div>
+  <div class="foot"><span>© 2026 Gustavo Mazurkiewitz</span><span>Três Coroas, Rio Grande do Sul, Brasil</span></div>
+</section>
+
+<style>
+  .contact h2 { font: 800 clamp(2.6rem, 8vw, 7rem)/.95 var(--fd); letter-spacing: -.05em; margin: 0 0 16px; }
+  .contact .intro { color: var(--muted); font-size: 19px; margin: 0 0 32px; max-width: 60ch; }
+  .contact .intro p { margin: 0 0 8px; }
+  .contact .intro p:last-child { margin-bottom: 0; }
+  .mail { display: block; font: 800 clamp(1.9rem, 6.6vw, 6.2rem)/1 var(--fd); letter-spacing: -.05em; text-decoration: none; overflow-wrap: anywhere; margin: 0 0 36px; }
+  /* Spans criados via JS não recebem o atributo de escopo */
+  .mail :global(span) { display: inline-block; transition: transform .25s cubic-bezier(.2,.8,.2,1), color .25s; }
+  .mail :global(span.hot) { color: var(--acc); }
+  .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; margin-top: 80px; padding-top: 24px; border-top: 1px solid var(--bd); color: var(--muted); font-size: 14px; }
+</style>
+
+<script>
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* E-mail com letras magnéticas */
+  const mail = document.querySelector<HTMLElement>('.mail')!;
+  const text = mail.textContent ?? '';
+  mail.setAttribute('aria-label', text);
+  mail.innerHTML = [...text].map((c) => `<span aria-hidden="true">${c}</span>`).join('');
+  const mailSpans = [...mail.querySelectorAll<HTMLElement>('span')];
+
+  /* Copiar e-mail */
+  const copyBtn = document.querySelector<HTMLButtonElement>('[data-copy]')!;
+  copyBtn.addEventListener('click', async () => {
+    const label = 'Copiar e-mail';
+    try { await navigator.clipboard.writeText(copyBtn.dataset.copy ?? ''); copyBtn.textContent = 'Copiado'; }
+    catch {
+      const sel = getSelection(), r = document.createRange();
+      r.selectNodeContents(mail); sel?.removeAllRanges(); sel?.addRange(r);
+      copyBtn.textContent = 'Selecionado, use Ctrl+C';
+    }
+    setTimeout(() => { copyBtn.textContent = label; }, 1800);
+  });
+
+  /* Ímã */
+  if (!reduce) addEventListener('pointermove', (e) => {
+    mailSpans.forEach((s) => {
+      const r = s.getBoundingClientRect();
+      const dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2);
+      const dist = Math.hypot(dx, dy);
+      if (dist < 140) { const k = 1 - dist / 140; s.style.transform = `translate(${dx * k * .25}px, ${dy * k * .35}px)`; s.classList.add('hot'); }
+      else if (s.classList.contains('hot')) { s.style.transform = ''; s.classList.remove('hot'); }
+    });
+  });
+</script>
