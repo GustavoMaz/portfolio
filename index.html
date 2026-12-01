@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gustavo Mazurkiewitz | Desenvolvedor Web</title>
+<meta name="description" content="Portfólio de Gustavo Mazurkiewitz, desenvolvedor web. Projetos, experiência e as tecnologias com que trabalho.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Direção A (Sinal), versão Narrativa refinada. */
+:root {
+  --bg: #0e0e0f; --card: #17171a; --fg: #f2f2f0; --muted: #8d8d94; --acc: #c6ff3d; --acc-rgb: 198,255,61;
+  --line: rgba(255,255,255,.025); --bd: rgba(255,255,255,.08);
+  --fd: "Bricolage Grotesque", "Arial Black", system-ui, sans-serif; --fb: "DM Sans", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+  color-scheme: dark;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; background-color: var(--bg); color: var(--fg); font: 400 17px/1.6 var(--fb); overflow-x: clip;
+  background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 64px 64px; background-attachment: fixed;
+}
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--acc); outline-offset: 3px; }
+.wrap {
+  width: min(1320px, 100%); margin-inline: auto;
+  padding-left: max(clamp(16px, 4vw, 56px), env(safe-area-inset-left, 0px));
+  padding-right: max(clamp(16px, 4vw, 56px), env(safe-area-inset-right, 0px));
+}
+main { position: relative; z-index: 1; padding-bottom: 80px; }
+.glow {
+  position: fixed; inset: 0; pointer-events: none; z-index: 0;
+  background-image: linear-gradient(rgba(var(--acc-rgb),.22) 1px, transparent 1px), linear-gradient(90deg, rgba(var(--acc-rgb),.22) 1px, transparent 1px);
+  background-size: 64px 64px;
+  -webkit-mask-image: radial-gradient(240px circle at var(--mx, -999px) var(--my, -999px), #000, transparent);
+  mask-image: radial-gradient(240px circle at var(--mx, -999px) var(--my, -999px), #000, transparent);
+}
+.stage canvas { display: block; width: 100%; height: 100%; }
+.stage.nogl::after { content: ""; position: absolute; inset: 18%; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff 0 4%, rgb(var(--acc-rgb)) 30%, #111 70%); }
+
+.nav { display: flex; align-items: center; gap: 28px; padding-block: 26px; font-size: 15px; }
+.logo { font: 800 20px/1 var(--fd); letter-spacing: -.04em; margin-right: auto; text-decoration: none; }
+.logo span { color: var(--acc); }
+.nav a:not(.logo) { text-decoration: none; color: var(--muted); }
+.nav a:not(.logo):hover { color: var(--fg); }
+.lab { font: 500 12px/1.3 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.btn { display: inline-flex; align-items: center; gap: 10px; padding: 15px 24px; border-radius: 14px; background: var(--acc); color: #0e0e0f; font: 700 16px/1 var(--fb); text-decoration: none; border: 0; cursor: pointer; transition: transform .2s; }
+.btn:hover { transform: translateY(-2px); }
+.btn.ghost { background: transparent; color: var(--fg); border: 1px solid rgba(255,255,255,.18); }
+.sec { padding-bottom: 120px; scroll-margin-top: 20px; }
+.sec h2 { font: 700 clamp(2rem, 4.4vw, 3.6rem)/1 var(--fd); letter-spacing: -.04em; margin: 0 0 32px; }
+.card { background: var(--card); border: 1px solid rgba(255,255,255,.07); border-radius: 22px; padding: 26px; min-width: 0; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chips span { padding: 6px 12px; border-radius: 999px; background: rgba(255,255,255,.06); font-size: 14px; line-height: 1.4; }
+.txt p { margin: 0 0 14px; color: var(--muted); }
+.txt p:last-child { margin-bottom: 0; }
+
+/* Hero */
+.hero { position: relative; padding-block: 64px 120px; min-height: min(78vh, 760px); display: flex; flex-direction: column; justify-content: center; }
+.hero .stage { position: absolute; right: -4%; top: 50%; transform: translateY(-50%); width: min(48vw, 600px); aspect-ratio: 1; opacity: .9; pointer-events: none; }
+.hero > :not(.stage) { position: relative; }
+.hero .lab { margin: 0 0 24px; }
+.hero h1 { font: 800 clamp(2.5rem, 8.2vw, 8rem)/.9 var(--fd); letter-spacing: -.05em; margin: 0; }
+.hero h1 span { display: block; }
+.hero h1 em { font-style: normal; color: var(--acc); }
+.hero .title { display: flex; align-items: center; gap: 16px; margin: 28px 0 0; font: 700 clamp(1.5rem, 3.6vw, 2.8rem)/1 var(--fd); letter-spacing: -.03em; }
+.hero .title::before { content: ""; width: clamp(28px, 5vw, 64px); height: 3px; border-radius: 3px; background: var(--acc); box-shadow: 0 0 18px rgba(var(--acc-rgb),.6); flex: none; }
+.hero .sub { margin: 20px 0 0; max-width: 34ch; color: var(--muted); font-size: clamp(17px, 1.6vw, 20px); line-height: 1.5; }
+.hero .ctas { margin-top: 40px; }
+/* Subtítulo abaixo do h2 de cada seção */
+.sec .kicker { margin: -16px 0 36px; font: 500 clamp(1.1rem, 1.8vw, 1.4rem)/1.3 var(--fd); letter-spacing: -.01em; color: var(--muted); }
+.ctas { display: flex; flex-wrap: wrap; gap: 12px; }
+
+/* Sobre: véu escuro com bordas em fade, para a grade não atrapalhar a leitura */
+#sobre { position: relative; isolation: isolate; }
+#sobre::before {
+  content: ""; position: absolute; z-index: -1; top: -96px; bottom: 24px; left: 0; width: min(100%, 1280px);
+  background: rgba(14,14,15,.82);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 70%, transparent), linear-gradient(transparent, #000 18%, #000 82%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 70%, transparent), linear-gradient(transparent, #000 18%, #000 82%, transparent);
+  mask-composite: intersect;
+}
+
+/* Sobre: texto corrido com linha que acende no scroll */
+.about { position: relative; max-width: 808px; padding-left: 48px; }
+.about::before, .about::after { content: ""; position: absolute; left: 7px; top: 8px; width: 2px; border-radius: 2px; }
+.about::before { bottom: 8px; background: rgba(255,255,255,.1); }
+.about::after { height: calc(var(--p, 0) * (100% - 16px)); background: var(--acc); box-shadow: 0 0 18px rgba(var(--acc-rgb),.5); }
+.about p { margin: 0 0 22px; color: var(--muted); font-size: 19px; line-height: 1.7; }
+.about p:last-child { margin-bottom: 0; }
+/* Parágrafos crescem conforme a barra passa por eles (--q: 0..1 por parágrafo) */
+.about p { --q: 0; opacity: calc(.18 + var(--q) * .82); transform: translateY(calc((1 - var(--q)) * 14px)) scale(calc(.94 + var(--q) * .06)); transform-origin: left top; will-change: transform, opacity; }
+
+/* Sobre: retrato à direita, pequeno (foto de baixa resolução), fixo enquanto o texto rola */
+.about-grid { display: grid; grid-template-columns: minmax(0, 808px) 240px; gap: clamp(40px, 7vw, 112px); align-items: start; }
+.portrait { isolation: isolate; position: sticky; top: 96px; margin: 8px 0 0; width: 240px; aspect-ratio: 1080 / 1330; }
+.portrait img { position: relative; z-index: 1; display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 18px; border: 1px solid rgba(255,255,255,.12); filter: grayscale(1) contrast(1.08) brightness(.92); box-shadow: 0 24px 60px rgba(0,0,0,.5); }
+/* Moldura deslocada em verde-limão atrás da foto */
+.portrait::before { content: ""; position: absolute; inset: 0; transform: translate(14px, 14px); border: 1px solid rgba(var(--acc-rgb),.55); border-radius: 18px; box-shadow: 0 0 24px rgba(var(--acc-rgb),.12); }
+/* Cantoneiras de mira nos cantos opostos */
+.portrait i { position: absolute; z-index: 2; width: 18px; height: 18px; border: 2px solid var(--acc); pointer-events: none; }
+.portrait i:nth-of-type(1) { top: -10px; left: -10px; border-right: 0; border-bottom: 0; border-top-left-radius: 6px; }
+.portrait i:nth-of-type(2) { bottom: -10px; right: -10px; border-left: 0; border-top: 0; border-bottom-right-radius: 6px; }
+/* Grade de pontos ao fundo, saindo pela lateral */
+.portrait::after { content: ""; position: absolute; z-index: -1; top: -28px; right: -36px; width: 120px; height: 140px; background-image: radial-gradient(rgba(var(--acc-rgb),.35) 1.2px, transparent 1.4px); background-size: 12px 12px; -webkit-mask-image: linear-gradient(225deg, #000, transparent 75%); mask-image: linear-gradient(225deg, #000, transparent 75%); }
+
+/* Stack */
+.stack-intro { margin: 0 0 40px; max-width: 64ch; }
+.stack-intro p { margin: 0 0 12px; color: var(--muted); font-size: 18px; line-height: 1.6; }
+.stack-intro p:last-child { margin-bottom: 0; }
+.stack { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.stack h3 { font: 700 22px/1 var(--fd); letter-spacing: -.02em; margin: 0 0 18px; }
+.stack ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.stack li { padding-top: 10px; border-top: 1px solid var(--bd); font-size: 16px; }
+
+/* Experiência */
+.exp { display: grid; grid-template-columns: 1fr 1.6fr; gap: 40px; }
+.exp .side { position: sticky; top: 28px; align-self: start; }
+.exp h3 { font: 800 clamp(2rem, 3.8vw, 3.2rem)/1 var(--fd); letter-spacing: -.04em; margin: 12px 0; }
+.exp .role { font-weight: 700; margin: 0; }
+.exp .txt p { font-size: 18px; }
+
+/* Projetos: texto + imagem */
+/* Scroll horizontal travado: a seção fica presa (sticky) e o scroll vertical move o trilho de lado */
+.p-hwrap { height: calc(var(--n, 4) * 85vh); }
+.p-sticky { position: sticky; top: 0; height: 100vh; overflow: hidden; display: flex; flex-direction: column; justify-content: center; }
+.p-sticky h2 { margin-bottom: 28px; }
+/* Recuo esquerdo alinhado ao .wrap (máx. 1320px centralizado) */
+.projs { --gut: max(clamp(16px, 4vw, 56px), calc((100vw - 1320px) / 2 + 56px)); display: flex; gap: 24px; will-change: transform; padding: 8px 0 0 var(--gut); }
+.projs::after { content: ""; flex: 0 0 calc(var(--gut) - 24px); }
+.proj { flex: 0 0 min(520px, 60vw, calc((100vh - 420px) * 1.25)); display: flex; flex-direction: column; gap: 20px; padding-top: 24px; border-top: 1px solid var(--bd); }
+.proj .media { order: -1; }
+.proj .n { font: 500 13px/1 var(--mono); color: var(--muted); }
+.proj h3 { margin: 0 0 12px; font: 800 clamp(1.6rem, 3vw, 2.4rem)/1 var(--fd); letter-spacing: -.04em; transition: color .3s; }
+.proj:hover h3 { color: var(--acc); }
+.proj p { margin: 0 0 20px; color: var(--muted); max-width: 52ch; }
+.media { margin: 0; aspect-ratio: 16 / 10; border-radius: 18px; background: var(--card); border: 1px solid rgba(255,255,255,.07); overflow: hidden; display: grid; place-items: center; transition: border-color .3s, transform .4s cubic-bezier(.2,.8,.2,1); }
+.proj:hover .media { border-color: rgba(var(--acc-rgb),.35); transform: translateY(-4px); }
+.media svg { width: 100%; height: 100%; display: block; }
+/* Prints reais dos projetos pessoais */
+.shot { display: block; border: 1px solid rgba(255,255,255,.12); box-shadow: 0 24px 60px rgba(0,0,0,.5); transition: transform .5s cubic-bezier(.2,.8,.2,1); }
+/* Celular com ~220px de largura, surgindo de baixo; o rodapé fica cortado pelo card */
+.media.phone-frame { place-items: start center; padding-top: 28px; }
+.shot.phone { width: 220px; max-width: 70%; height: auto; aspect-ratio: 878 / 1600; border-radius: 24px; }
+.proj:hover .shot.phone { transform: translateY(-10px); }
+.shot.wide { width: 86%; height: auto; aspect-ratio: 1332 / 750; border-radius: 10px; }
+.proj:hover .shot.wide { transform: scale(1.02); }
+/* Ilustrações: painel claro dentro do card escuro (projetos sem print) */
+.i-bg { fill: #f5f5f3; } .i-box { fill: #fff; } .i-bd { fill: none; stroke: rgba(14,14,15,.14); }
+.i-ln { fill: rgba(14,14,15,.08); } .i-ln2 { fill: rgba(14,14,15,.18); }
+.i-acc { fill: var(--acc); } .i-acc-s { fill: none; stroke: #5d8f00; }
+.i-soft { fill: rgba(var(--acc-rgb),.28); } .i-dash { fill: none; stroke: #7fae1f; stroke-dasharray: 4 6; }
+.i-dot { fill: #4d7a00; }
+.i-txt { fill: #0e0e0f; font: 600 13px var(--fb); } .i-mono { fill: #6b6b72; font: 500 10px var(--mono); letter-spacing: .08em; }
+.i-dark { fill: #0e0e0f; font: 700 12px var(--fb); }
+
+/* Contato */
+.contact h2 { font: 800 clamp(2.6rem, 8vw, 7rem)/.95 var(--fd); letter-spacing: -.05em; margin: 0 0 16px; }
+.contact .intro { color: var(--muted); font-size: 19px; margin: 0 0 32px; max-width: 60ch; }
+.contact .intro p { margin: 0 0 8px; }
+.contact .intro p:last-child { margin-bottom: 0; }
+.mail { display: block; font: 800 clamp(1.9rem, 6.6vw, 6.2rem)/1 var(--fd); letter-spacing: -.05em; text-decoration: none; overflow-wrap: anywhere; margin: 0 0 36px; }
+.mail span { display: inline-block; transition: transform .25s cubic-bezier(.2,.8,.2,1), color .25s; }
+.mail span.hot { color: var(--acc); }
+.foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; margin-top: 80px; padding-top: 24px; border-top: 1px solid var(--bd); color: var(--muted); font-size: 14px; }
+
+/* Cursor */
+.cursor { position: fixed; z-index: 60; left: 0; top: 0; width: 38px; height: 38px; margin: -19px 0 0 -19px; border: 1px solid rgba(242,242,240,.7); border-radius: 50%; pointer-events: none; transition: width .2s, height .2s, margin .2s, border-color .2s; }
+.cursor::before, .cursor::after { content: ""; position: absolute; background: rgba(242,242,240,.7); }
+.cursor::before { left: 50%; top: -8px; bottom: -8px; width: 1px; }
+.cursor::after { top: 50%; left: -8px; right: -8px; height: 1px; }
+.cursor.big { width: 64px; height: 64px; margin: -32px 0 0 -32px; border-color: var(--acc); }
+@media (pointer: fine) { body, body a, body button { cursor: none; } }
+@media (pointer: coarse) { .cursor { display: none; } }
+
+@media (max-width: 1000px) {
+  .stack { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 900px) {
+  .nav a:not(.logo) { display: none; }
+  .hero { min-height: 0; padding-top: 0; }
+  .hero .stage { position: relative; right: auto; top: auto; transform: none; width: min(80vw, 340px); margin: 0 auto 8px; }
+  .exp { grid-template-columns: 1fr; gap: 24px; }
+  .exp .side { position: static; }
+  .about-grid { grid-template-columns: 1fr; gap: 48px; }
+  .portrait { position: relative; top: auto; order: -1; width: 180px; margin: 0 0 0 10px; }
+  /* Celular/tablet: sem trava, projetos empilhados na vertical */
+  .p-hwrap { height: auto; }
+  .p-sticky { position: static; height: auto; overflow: visible; }
+  .projs { flex-direction: column; gap: 48px; transform: none !important; padding-right: var(--gut); }
+  .projs::after { display: none; }
+  .proj { flex: none; }
+}
+@media (max-width: 620px) {
+  .stack { grid-template-columns: 1fr; }
+  .proj { gap: 14px; }
+  .about { padding-left: 32px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+</style>
+</head>
+<body>
+<div class="glow" aria-hidden="true"></div>
+<main>
+  <nav class="wrap nav" aria-label="Principal">
+    <a class="logo" href="#topo">gm<span>.</span></a>
+    <a href="#projetos">Projetos</a><a href="#stack">Stack</a><a href="#sobre">Sobre</a><a href="#experiencia">Experiência</a><a href="#contato">Contato</a>
+  </nav>
+
+  <header class="wrap hero" id="topo">
+    <div class="stage" aria-hidden="true"></div>
+    <h1><span>Gustavo</span> <span><em>Mazurkiewitz</em></span></h1>
+    <p class="title">Desenvolvedor Web</p>
+    <p class="sub">Desenvolvimento de sistemas, aplicações e experiências digitais.</p>
+    <div class="ctas"><a class="btn" href="#projetos">Ver projetos</a><a class="btn ghost" href="#contato">Contato</a></div>
+  </header>
+
+    <section class="wrap sec" id="sobre">
+    <h2>Sobre mim</h2>
+    <p class="kicker">Olá, eu sou o Gustavo!</p>
+    <div class="about-grid">
+    <div class="about">
+      <p>Desde criança, sempre gostei muito de computadores, jogos e números. Aos 13 anos, comecei a explorar o desenvolvimento de jogos, criando meus próprios sprites e experimentando com programação. Foi por esse caminho que tive meus primeiros contatos com desenvolvimento e arte digital.</p>
+      <p>A matemática também sempre fez parte dos meus interesses. Durante a escola, participei de diversas olimpíadas acadêmicas, conquistando duas medalhas na OBMEP e uma medalha de ouro na Olimpíada Brasileira de Matemática Financeira. Também participei do Programa de Iniciação Científica Jr.</p>
+      <p>Com o tempo, meu interesse por programação foi além dos jogos. Embora ainda gostasse muito dessa área, comecei a perceber que o desenvolvimento web oferecia possibilidades mais amplas de aplicação e um caminho profissional mais viável. Foi assim que passei a direcionar meus estudos para o desenvolvimento de sistemas e aplicações.</p>
+      <p>Hoje, curso Análise e Desenvolvimento de Sistemas na Universidade de Caxias do Sul e trabalho profissionalmente como desenvolvedor. No dia a dia, tenho contato com diferentes projetos e tecnologias, participando tanto do desenvolvimento de aplicações quanto de soluções voltadas à automação e otimização de processos.</p>
+      <p>Gosto de entender como as coisas funcionam, experimentar novas tecnologias e encontrar maneiras de resolver problemas por meio da programação. Atualmente, também tenho explorado cada vez mais o desenvolvimento fullstack, aplicações mobile e as possibilidades da inteligência artificial no desenvolvimento de software.</p>
+    </div>
+    <figure class="portrait">
+      <img src="img/portrait.avif" alt="Retrato de Gustavo" width="240" height="296" loading="lazy" decoding="async">
+      <i aria-hidden="true"></i><i aria-hidden="true"></i>
+    </figure>
+    </div>
+  </section>
+
+  <section class="sec" id="projetos">
+   <div class="p-hwrap">
+    <div class="p-sticky">
+    <div class="wrap"><h2>Projetos</h2></div>
+    <div class="projs">
+      <article class="proj">
+        <span class="n">01</span>
+        <div><h3>Sistema de Indicações | Faculdade Uniguaçu</h3><p>Sistema web desenvolvido para automatizar o programa de indicação de alunos da instituição. A aplicação organiza todo o processo, desde o registro de uma indicação à matrícula.</p><div class="chips"><span>React</span><span>Node.js</span><span>Express</span><span>PostgreSQL</span></div></div>
+        <figure class="media" aria-label="Ilustração: fluxo de indicação, contato via WhatsApp, matrícula e desconto">
+          <svg viewBox="0 0 480 300" aria-hidden="true">
+            <rect class="i-bg" x="28" y="24" width="424" height="252" rx="12"/><rect class="i-bd" x="28.5" y="24.5" width="423" height="251" rx="12"/>
+            <path class="i-dash" d="M120 110 H360 M360 110 C420 110 420 190 360 190 H120" stroke-width="2"/>
+            <g transform="translate(60 80)"><rect class="i-box" width="120" height="60" rx="14"/><rect class="i-bd" x=".5" y=".5" width="119" height="59" rx="14"/><text class="i-mono" x="16" y="22">01</text><text class="i-txt" x="16" y="42">Indicação</text></g>
+            <g transform="translate(300 80)"><rect class="i-box" width="120" height="60" rx="14"/><rect class="i-bd" x=".5" y=".5" width="119" height="59" rx="14"/><text class="i-mono" x="16" y="22">02</text><text class="i-txt" x="16" y="42">WhatsApp</text></g>
+            <g transform="translate(300 160)"><rect class="i-box" width="120" height="60" rx="14"/><rect class="i-bd" x=".5" y=".5" width="119" height="59" rx="14"/><text class="i-mono" x="16" y="22">03</text><text class="i-txt" x="16" y="42">Matrícula</text></g>
+            <g transform="translate(60 160)"><rect class="i-box" width="120" height="60" rx="14"/><rect class="i-soft" width="120" height="60" rx="14"/><rect class="i-acc-s" x=".5" y=".5" width="119" height="59" rx="14" stroke-opacity=".6"/><text class="i-mono" x="16" y="22">04</text><text class="i-txt" x="16" y="42">Desconto</text></g>
+            <circle class="i-dot" cx="240" cy="110" r="5"><animate attributeName="cx" values="180;300" dur="2.4s" repeatCount="indefinite"/><animate attributeName="r" values="0;5;5;0" keyTimes="0;.15;.85;1" dur="2.4s" repeatCount="indefinite"/></circle>
+            <circle class="i-dot" cx="240" cy="190" r="5"><animate attributeName="cx" values="300;180" dur="2.4s" repeatCount="indefinite"/><animate attributeName="r" values="0;5;5;0" keyTimes="0;.15;.85;1" dur="2.4s" repeatCount="indefinite"/></circle>
+          </svg>
+        </figure>
+      </article>
+      <article class="proj">
+        <span class="n">02</span>
+        <div><h3>Landing pages | Faculdade Uniguaçu</h3><p>Desenvolvimento e manutenção de landing pages para cursos de pós-graduação. O trabalho envolve a implementação de interfaces, integrações com ferramentas externas e otimizações voltadas à performance, SEO e captação de leads.</p><div class="chips"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>WordPress</span><span>Webflow</span></div></div>
+        <figure class="media" aria-label="Ilustração: estrutura genérica de landing page com formulário de captação">
+          <svg viewBox="0 0 480 300" aria-hidden="true">
+            <rect class="i-bg" x="28" y="24" width="424" height="252" rx="12"/><rect class="i-bd" x="28.5" y="24.5" width="423" height="251" rx="12"/>
+            <circle class="i-ln2" cx="46" cy="42" r="4"/><circle class="i-ln2" cx="60" cy="42" r="4"/><circle class="i-ln2" cx="74" cy="42" r="4"/>
+            <rect class="i-ln" x="96" y="37" width="180" height="10" rx="5"/>
+            <rect class="i-ln" x="28" y="60" width="424" height="1"/>
+            <rect class="i-ln2" x="52" y="88" width="190" height="16" rx="4"/><rect class="i-ln2" x="52" y="112" width="150" height="16" rx="4"/>
+            <rect class="i-ln" x="52" y="142" width="200" height="7" rx="3.5"/><rect class="i-ln" x="52" y="156" width="176" height="7" rx="3.5"/><rect class="i-ln" x="52" y="170" width="188" height="7" rx="3.5"/>
+            <rect class="i-acc" x="52" y="194" width="108" height="30" rx="8"/><text class="i-dark" x="106" y="213" text-anchor="middle">Inscreva-se</text>
+            <rect class="i-soft" x="282" y="80" width="146" height="160" rx="10"/><rect class="i-acc-s" x="282.5" y="80.5" width="145" height="159" rx="10" stroke-opacity=".4"/>
+            <rect class="i-ln2" x="298" y="98" width="80" height="8" rx="4"/>
+            <rect class="i-ln" x="298" y="118" width="114" height="20" rx="5"/><rect class="i-ln" x="298" y="146" width="114" height="20" rx="5"/><rect class="i-ln" x="298" y="174" width="114" height="20" rx="5"/>
+            <rect class="i-acc" x="298" y="204" width="114" height="22" rx="6"/>
+            <g transform="translate(52 248)"><circle class="i-acc-s" cx="8" cy="8" r="7" stroke-width="2"/><text class="i-mono" x="22" y="12">PERFORMANCE</text><circle class="i-acc-s" cx="140" cy="8" r="7" stroke-width="2"/><text class="i-mono" x="154" y="12">SEO</text></g>
+          </svg>
+        </figure>
+      </article>
+      <article class="proj">
+        <span class="n">03</span>
+        <div><h3>Aplicativo de consultoria fitness</h3><p>Aplicativo mobile voltado à gestão de consultorias fitness, reunindo alunos, treinadores e nutricionistas em um único ambiente. A proposta é facilitar o acompanhamento de treinos, alimentação e evolução dos alunos.</p><div class="chips"><span>React Native</span><span>Expo</span><span>TypeScript</span><span>Supabase</span></div></div>
+        <figure class="media phone-frame"><img class="shot phone" src="img/consultoria.avif" width="878" height="1600" loading="lazy" alt="Tela inicial do app: treino do dia e checklist de refeições"></figure>
+      </article>
+      <article class="proj">
+        <span class="n">04</span>
+        <div><h3>Costs</h3><p>Aplicação web para gerenciamento de projetos e controle de custos, desenvolvida como projeto de estudo. Foi construída sem a utilização de ferramentas de IA, desde a implementação das interfaces até a lógica da aplicação.</p><div class="chips"><span>React</span><span>Tailwind CSS</span></div></div>
+        <figure class="media"><img class="shot wide" src="img/costs.avif" width="1332" height="750" loading="lazy" alt="Página inicial do Costs com botão Criar projeto"></figure>
+      </article>
+    </div>
+    </div>
+   </div>
+  </section>
+
+  <section class="wrap sec" id="stack">
+    <h2>Stack</h2>
+    <p class="kicker">Tecnologias e ferramentas</p>
+    <div class="stack-intro">
+      <p>Ao longo dos meus estudos e projetos, tive contato com diferentes tecnologias e ferramentas. Hoje, tenho maior familiaridade com o desenvolvimento frontend, mas também trabalho com backend, bancos de dados e integrações.</p>
+    </div>
+    <div class="stack">
+      <div class="card"><h3>Frontend</h3><ul><li>React</li><li>Next.js</li><li>Angular</li><li>TypeScript</li><li>JavaScript</li><li>HTML</li><li>CSS</li></ul></div>
+      <div class="card"><h3>Backend</h3><ul><li>Node.js</li><li>Express</li><li>PHP</li></ul></div>
+      <div class="card"><h3>Banco de dados</h3><ul><li>PostgreSQL</li><li>MySQL</li><li>Supabase</li></ul></div>
+      <div class="card"><h3>Ferramentas e práticas</h3><ul><li>Git</li><li>SEO &amp; Performance</li><li>AI-assisted Development</li><li>Harness Engineering</li></ul></div>
+    </div>
+  </section>
+
+  <section class="wrap sec" id="experiencia">
+    <h2>Experiência</h2>
+    <div class="exp">
+      <div class="side"><span class="lab">Abril de 2026 — Atual · Remoto</span><h3>Faculdade Uniguaçu</h3><p class="role">Desenvolvedor de Sistemas e Aplicações</p></div>
+      <div class="txt">
+        <p>Desde abril de 2026, atuo no desenvolvimento e manutenção de sistemas web e aplicações na Faculdade Uniguaçu. Também trabalho na criação e otimização de landing pages para campanhas de captação de alunos.</p>
+        <p>Minha atuação envolve diferentes frentes do desenvolvimento, incluindo implementação de interfaces, integrações com serviços externos, automação de processos e otimizações de performance e SEO técnico.</p>
+        <div class="chips" style="margin-top:24px"><span>React</span><span>Node.js</span><span>HTML</span><span>CSS</span><span>JavaScript</span><span>WordPress</span><span>Webflow</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap contact" id="contato">
+    <h2>Vamos conversar?</h2>
+    <div class="intro">
+      <p>Gosto de conhecer novas ideias e projetos que envolvam tecnologia. Se você tem algo em mente, quer desenvolver uma solução ou simplesmente trocar uma ideia, fique à vontade para entrar em contato.</p>
+    </div>
+    <a class="mail" href="mailto:gmazurkiewitz@gmail.com">gmazurkiewitz@gmail.com</a>
+    <div class="ctas">
+      <button class="btn" type="button" data-copy="gmazurkiewitz@gmail.com">Copiar e-mail</button>
+      <a class="btn ghost" href="https://www.linkedin.com/in/gustavo-mazurkiewitz-665058301/" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a class="btn ghost" href="https://github.com/GustavoMaz" target="_blank" rel="noopener">GitHub ↗</a>
+      <a class="btn ghost" href="https://wa.me/5551997775860" target="_blank" rel="noopener">WhatsApp ↗</a>
+    </div>
+    <div class="foot"><span>© 2026 Gustavo Mazurkiewitz</span><span>Três Coroas, Rio Grande do Sul, Brasil</span></div>
+  </section>
+</main>
+<div class="cursor" aria-hidden="true"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const stage = document.querySelector('.stage');
+
+  /* 3D: nó de vidro verde */
+  const ok = (() => {
+    if (!window.THREE) return false;
+    let renderer;
+    try { renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true }); } catch (e) { return false; }
+    renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(35, 1, 0.1, 50);
+    camera.position.set(0, 0, 6.2);
+    const c = document.createElement('canvas'); c.width = c.height = 256;
+    const g = c.getContext('2d');
+    const rg = (x, y, r, stops) => { const gr = g.createRadialGradient(x, y, 0, x, y, r); stops.forEach(([o, col]) => gr.addColorStop(o, col)); g.fillStyle = gr; g.fillRect(0, 0, 256, 256); };
+    const rgb = '198,255,61';
+    g.fillStyle = '#0b0b0c'; g.fillRect(0, 0, 256, 256);
+    rg(128, 128, 128, [[0, 'rgba(0,0,0,0)'], [.72, `rgba(${rgb},.08)`], [.93, `rgba(${rgb},.95)`], [1, `rgba(${rgb},.3)`]]);
+    rg(180, 196, 70, [[0, `rgba(${rgb},.55)`], [1, `rgba(${rgb},0)`]]);
+    rg(86, 72, 54, [[0, 'rgba(255,255,255,.95)'], [.35, 'rgba(255,255,255,.35)'], [1, 'rgba(255,255,255,0)']]);
+    const mesh = new THREE.Mesh(new THREE.TorusKnotGeometry(1, .34, 240, 40), new THREE.MeshMatcapMaterial({ matcap: new THREE.CanvasTexture(c) }));
+    scene.add(mesh);
+    stage.appendChild(renderer.domElement);
+    const size = () => {
+      const r = stage.getBoundingClientRect();
+      if (!r.width || !r.height) return;
+      renderer.setSize(r.width, r.height, false);
+      camera.aspect = r.width / r.height; camera.updateProjectionMatrix();
+      renderer.render(scene, camera);
+    };
+    new ResizeObserver(size).observe(stage);
+    const ptr = { x: 0, y: 0 };
+    addEventListener('pointermove', (e) => { ptr.x = e.clientX / innerWidth * 2 - 1; ptr.y = e.clientY / innerHeight * 2 - 1; });
+    const tick = (t) => {
+      requestAnimationFrame(tick);
+      if (document.hidden) return;
+      mesh.rotation.y += (t * .00025 + ptr.x * .7 - mesh.rotation.y) * .06;
+      mesh.rotation.x += (ptr.y * .5 - mesh.rotation.x) * .06;
+      renderer.render(scene, camera);
+    };
+    size();
+    if (!reduce) requestAnimationFrame(tick);
+    return true;
+  })();
+  if (!ok) stage.classList.add('nogl');
+
+  /* Linha do Sobre acende conforme o scroll */
+  const about = document.querySelector('.about');
+  const aboutPs = [...about.querySelectorAll('p')];
+  const hwrap = document.querySelector('.p-hwrap'), track = document.querySelector('.projs');
+  hwrap.style.setProperty('--n', track.querySelectorAll('.proj').length);
+  let ticking = false;
+  const onScroll = () => {
+    if (ticking) return; ticking = true;
+    requestAnimationFrame(() => {
+      ticking = false;
+      const r = about.getBoundingClientRect();
+      const p = reduce ? 1 : Math.min(1, Math.max(0, (innerHeight * .6 - r.top) / r.height));
+      about.style.setProperty('--p', p.toFixed(3));
+      /* Ponta da barra (coords locais do .about) dita o crescimento de cada parágrafo */
+      const tip = 8 + p * (r.height - 16);
+      for (const el of aboutPs) {
+        const q = Math.min(1, Math.max(0, (tip - el.offsetTop + 24) / (el.offsetHeight * .5)));
+        el.style.setProperty('--q', q.toFixed(3));
+      }
+      /* Projetos: progresso vertical dentro do .p-hwrap vira deslocamento horizontal do trilho */
+      if (innerWidth > 900) {
+        const hr = hwrap.getBoundingClientRect();
+        const span = hr.height - innerHeight;
+        const hp = span > 0 ? Math.min(1, Math.max(0, -hr.top / span)) : 0;
+        const max = Math.max(0, track.scrollWidth - track.clientWidth);
+        track.style.transform = `translateX(${-hp * max}px)`;
+      }
+    });
+  };
+  addEventListener('scroll', onScroll, { passive: true });
+  addEventListener('resize', onScroll);
+  onScroll();
+
+  /* E-mail com letras magnéticas */
+  const mail = document.querySelector('.mail');
+  mail.setAttribute('aria-label', mail.textContent);
+  mail.innerHTML = [...mail.textContent].map((c) => `<span aria-hidden="true">${c}</span>`).join('');
+  const mailSpans = [...mail.querySelectorAll('span')];
+
+  /* Copiar e-mail */
+  const copyBtn = document.querySelector('[data-copy]');
+  copyBtn.addEventListener('click', async () => {
+    const label = 'Copiar e-mail';
+    try { await navigator.clipboard.writeText(copyBtn.dataset.copy); copyBtn.textContent = 'Copiado'; }
+    catch (e) {
+      const sel = getSelection(), r = document.createRange();
+      r.selectNodeContents(mail); sel.removeAllRanges(); sel.addRange(r);
+      copyBtn.textContent = 'Selecionado, use Ctrl+C';
+    }
+    setTimeout(() => { copyBtn.textContent = label; }, 1800);
+  });
+
+  /* Cursor, grade e ímã */
+  const cursor = document.querySelector('.cursor');
+  addEventListener('pointermove', (e) => {
+    if (!reduce) mailSpans.forEach((s) => {
+      const r = s.getBoundingClientRect();
+      const dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2);
+      const dist = Math.hypot(dx, dy);
+      if (dist < 140) { const k = 1 - dist / 140; s.style.transform = `translate(${dx * k * .25}px, ${dy * k * .35}px)`; s.classList.add('hot'); }
+      else if (s.classList.contains('hot')) { s.style.transform = ''; s.classList.remove('hot'); }
+    });
+    cursor.style.transform = `translate(${e.clientX}px, ${e.clientY}px)`;
+    cursor.classList.toggle('big', !!e.target.closest('a, button'));
+    document.body.style.setProperty('--mx', e.clientX + 'px');
+    document.body.style.setProperty('--my', e.clientY + 'px');
+  });
+})();
+</script>
+</body>
+</html>
