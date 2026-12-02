@@ -51,6 +51,17 @@ main { position: relative; z-index: 1; padding-bottom: 80px; }
 @media (hover: hover) and (pointer: fine) { .btn.ghost:hover { color: #0e0e0f; border-color: transparent; } }
 .ctas { display: flex; flex-wrap: wrap; gap: 12px; }
 .sec { padding-bottom: 120px; scroll-margin-top: calc(var(--nav-h) + 20px); }
+/* Véu escuro com bordas em fade atrás do texto de todas as seções, para a grade não atrapalhar a leitura */
+.sec, .contact, .hero { position: relative; isolation: isolate; }
+.sec::before, .contact::before, .hero::before {
+  content: ""; position: absolute; z-index: -1; top: -96px; bottom: 24px; left: 0; width: min(100%, 1280px); pointer-events: none;
+  background: rgba(14,14,15,.82);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 70%, transparent), linear-gradient(transparent, #000 18%, #000 82%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 70%, transparent), linear-gradient(transparent, #000 18%, #000 82%, transparent);
+  mask-composite: intersect;
+}
+.hero::before { top: 0; bottom: 0; width: min(100%, 900px); }
 .sec h2 { font: 700 clamp(2rem, 4.4vw, 3.6rem)/1 var(--fd); letter-spacing: -.04em; margin: 0 0 32px; }
 /* Traço verde antes do h2 das seções, ecoando o .title do hero */
 .sec h2::before { content: ""; display: block; width: 48px; height: 3px; margin: 0 0 18px; border-radius: 3px; background: var(--acc); box-shadow: 0 0 18px rgba(var(--acc-rgb),.6); }
