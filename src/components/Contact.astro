@@ -21,14 +21,16 @@ const links = [
 </section>
 
 <style>
-  .contact h2 { font: 800 clamp(2.6rem, 8vw, 7rem)/.95 var(--fd); letter-spacing: -.05em; margin: 0 0 16px; }
+  .contact { scroll-margin-top: calc(var(--nav-h) + 20px); }
+  .contact h2 { font: 800 clamp(2.6rem, 8vw, 7rem)/.95 var(--fd); letter-spacing: -.05em; margin: 0 0 24px; }
   .contact .intro { color: var(--muted); font-size: 19px; margin: 0 0 32px; max-width: 60ch; }
   .contact .intro p { margin: 0 0 8px; }
   .contact .intro p:last-child { margin-bottom: 0; }
-  .mail { display: block; font: 800 clamp(1.9rem, 6.6vw, 6.2rem)/1 var(--fd); letter-spacing: -.05em; text-decoration: none; overflow-wrap: anywhere; margin: 0 0 36px; }
+  /* E-mail em segundo nível: verde e bem menor que o h2, para não disputar com ele */
+  .mail { display: inline-block; font: 700 clamp(1.4rem, 3.2vw, 2.6rem)/1.1 var(--fd); letter-spacing: -.03em; color: var(--acc); text-decoration: none; overflow-wrap: anywhere; margin: 0 0 28px; }
   /* Spans criados via JS não recebem o atributo de escopo */
   .mail :global(span) { display: inline-block; transition: transform .25s cubic-bezier(.2,.8,.2,1), color .25s; }
-  .mail :global(span.hot) { color: var(--acc); }
+  .mail :global(span.hot) { color: var(--fg); }
   .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; margin-top: 80px; padding-top: 24px; border-top: 1px solid var(--bd); color: var(--muted); font-size: 14px; }
 </style>
 

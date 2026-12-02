@@ -1,5 +1,6 @@
 /* Direção A (Sinal), versão Narrativa refinada. */
 :root {
+  --nav-h: 76px;
   --bg: #0e0e0f; --card: #17171a; --fg: #f2f2f0; --muted: #8d8d94; --acc: #c6ff3d; --acc-rgb: 198,255,61;
   --line: rgba(255,255,255,.025); --bd: rgba(255,255,255,.08);
   --fd: "Bricolage Grotesque", "Arial Black", system-ui, sans-serif; --fb: "DM Sans", system-ui, sans-serif;
@@ -10,8 +11,15 @@
 html { scroll-behavior: smooth; }
 body {
   margin: 0; background-color: var(--bg); color: var(--fg); font: 400 17px/1.6 var(--fb); overflow-x: clip;
+  /* Máscara da grade: quase some no centro (área de leitura), cheia nas bordas */
+  --grid-fade: radial-gradient(ellipse 60% 70% at 50% 50%, rgba(0,0,0,.15), #000);
+}
+/* Grade de fundo em camada fixa para poder receber máscara */
+body::before {
+  content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none;
   background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
-  background-size: 64px 64px; background-attachment: fixed;
+  background-size: 64px 64px;
+  -webkit-mask-image: var(--grid-fade); mask-image: var(--grid-fade);
 }
 a { color: inherit; }
 :focus-visible { outline: 2px solid var(--acc); outline-offset: 3px; }
@@ -39,7 +47,7 @@ main { position: relative; z-index: 1; padding-bottom: 80px; }
 .btn.ghost::before { background: var(--bg); }
 .btn.ghost:hover { color: #0e0e0f; border-color: transparent; }
 .ctas { display: flex; flex-wrap: wrap; gap: 12px; }
-.sec { padding-bottom: 120px; scroll-margin-top: 20px; }
+.sec { padding-bottom: 120px; scroll-margin-top: calc(var(--nav-h) + 20px); }
 .sec h2 { font: 700 clamp(2rem, 4.4vw, 3.6rem)/1 var(--fd); letter-spacing: -.04em; margin: 0 0 32px; }
 /* Traço verde antes do h2 das seções, ecoando o .title do hero */
 .sec h2::before { content: ""; display: block; width: 48px; height: 3px; margin: 0 0 18px; border-radius: 3px; background: var(--acc); box-shadow: 0 0 18px rgba(var(--acc-rgb),.6); }
@@ -54,3 +62,11 @@ main { position: relative; z-index: 1; padding-bottom: 80px; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
+
+/* Cards com brilho (Projetos, Stack): --gx/--gy e --bx/--by vêm de src/scripts/card-glow.ts */
+.glow-card { position: relative; isolation: isolate; overflow: hidden; }
+/* Brilho borrado e sutil que acompanha o cursor dentro do card */
+.glow-card::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(320px circle at var(--gx, 50%) var(--gy, 50%), rgba(var(--acc-rgb),.07), transparent 70%); filter: blur(24px); opacity: 0; transition: opacity .4s; }
+.glow-card:hover::before { opacity: 1; }
+/* Borda que acende do lado mais próximo da esfera do cursor (dentro ou fora do card) */
+.glow-card::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; border-radius: inherit; padding: 1px; background: radial-gradient(280px circle at var(--bx, -999px) var(--by, -999px), rgba(var(--acc-rgb),.8), transparent 70%); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }

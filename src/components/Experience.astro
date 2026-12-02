@@ -16,13 +16,16 @@ import Chips from './Chips.astro';
 
 <style>
   .exp { display: grid; grid-template-columns: 1fr 1.6fr; gap: 40px; }
-  .exp .side { position: sticky; top: 28px; align-self: start; padding-left: 22px; border-left: 2px solid var(--acc); }
+  .exp .side { align-self: start; padding-left: 22px; border-left: 2px solid var(--acc); }
   .exp .side .lab { color: var(--acc); }
-  .exp h3 { font: 800 clamp(2rem, 3.8vw, 3.2rem)/1 var(--fd); letter-spacing: -.04em; margin: 12px 0; }
+  /* h3 bem menor que o h2 da seção para manter a hierarquia */
+  .exp h3 { font: 700 clamp(1.4rem, 2.2vw, 1.9rem)/1.1 var(--fd); letter-spacing: -.03em; margin: 12px 0 8px; }
   .exp .role { font-weight: 700; margin: 0; color: #dfffa0; }
-  .exp .txt p { font-size: 18px; }
+  /* Card verde sólido: o acento vira protagonista */
+  .exp .txt { background: var(--acc); color: #0e0e0f; border-radius: 22px; padding: clamp(24px, 3.4vw, 44px); }
+  .exp .txt p { font-size: 18px; color: rgba(14,14,15,.82); }
+  .exp .txt :global(.chips span) { background: #0e0e0f; border-color: #0e0e0f; color: var(--acc); }
   @media (max-width: 900px) {
     .exp { grid-template-columns: 1fr; gap: 24px; }
-    .exp .side { position: static; }
   }
 </style>

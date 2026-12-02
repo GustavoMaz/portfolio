@@ -1,22 +1,82 @@
-<div class="cursor" aria-hidden="true"></div>
+<div class="cursor-ring" aria-hidden="true"></div>
+<div class="cursor-dot" aria-hidden="true"></div>
 
 <style>
-  .cursor { position: fixed; z-index: 60; left: 0; top: 0; width: 38px; height: 38px; margin: -19px 0 0 -19px; border: 1px solid rgba(242,242,240,.7); border-radius: 50%; pointer-events: none; transition: width .2s, height .2s, margin .2s, border-color .2s; }
-  .cursor::before, .cursor::after { content: ""; position: absolute; background: rgba(242,242,240,.7); }
-  .cursor::before { left: 50%; top: -8px; bottom: -8px; width: 1px; }
-  .cursor::after { top: 50%; left: -8px; right: -8px; height: 1px; }
-  .cursor.big { width: 64px; height: 64px; margin: -32px 0 0 -32px; border-color: var(--acc); }
-  @media (pointer: fine) { :global(body), :global(body a), :global(body button) { cursor: none; } }
-  @media (pointer: coarse) { .cursor { display: none; } }
+  .cursor-ring, .cursor-dot { position: fixed; z-index: 60; left: 0; top: 0; pointer-events: none; opacity: 0; will-change: transform; transition: opacity .3s; }
+  .cursor-ring.on, .cursor-dot.on { opacity: 1; }
+
+  /* Círculo: segue com mais atraso e cresce sobre links/botões */
+  .cursor-ring { width: 38px; height: 38px; margin: -19px 0 0 -19px; border: 1px solid rgba(242,242,240,.7); border-radius: 50%; transition: width .3s cubic-bezier(.2,.8,.2,1), height .3s cubic-bezier(.2,.8,.2,1), margin .3s cubic-bezier(.2,.8,.2,1), border-color .3s, opacity .3s; }
+  .cursor-ring.big { width: 64px; height: 64px; margin: -32px 0 0 -32px; border-color: var(--acc); }
+
+  /* Mira: segue quase colada no mouse */
+  .cursor-dot { width: 0; height: 0; }
+  .cursor-dot::before, .cursor-dot::after { content: ""; position: absolute; background: rgba(242,242,240,.7); }
+  .cursor-dot::before { left: 0; top: -27px; height: 54px; width: 1px; }
+  .cursor-dot::after { top: 0; left: -27px; width: 54px; height: 1px; }
+
+  /* Esconde o cursor nativo em tudo (inclusive elementos com cursor: pointer/text) */
+  @media (pointer: fine) { :global(html), :global(html *) { cursor: none !important; } }
+  @media (pointer: coarse) { .cursor-ring, .cursor-dot { display: none; } }
 </style>
 
 <script>
-  /* Cursor e grade que acende sob o ponteiro (.glow usa --mx/--my) */
-  const cursor = document.querySelector<HTMLElement>('.cursor')!;
+  /* Mira e círculo seguem o mouse com easing próprio (lerp por frame, independente de fps).
+     O círculo cresce conforme a velocidade e a grade que acende (.glow usa --mx/--my) acompanha o círculo. */
+  const ring = document.querySelector<HTMLElement>('.cursor-ring')!;
+  const dot = document.querySelector<HTMLElement>('.cursor-dot')!;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const DOT_EASE = 0.45;
+  const RING_EASE = 0.12;
+  const SCALE_MAX = 0.8;     // quanto o círculo pode crescer além do tamanho normal (0.8 = +80%)
+  const SCALE_SENS = 0.04;   // crescimento por px/frame de velocidade
+  const SCALE_EASE = 0.15;   // suavização da escala ao crescer/voltar
+  let tx = -999, ty = -999;
+  const d = { x: tx, y: ty }, r = { x: tx, y: ty };
+  let raf = 0, last = 0, scale = 1;
+
+  const render = () => {
+    dot.style.transform = `translate(${d.x}px, ${d.y}px)`;
+    ring.style.transform = `translate(${r.x}px, ${r.y}px) scale(${scale})`;
+    document.body.style.setProperty('--mx', r.x + 'px');
+    document.body.style.setProperty('--my', r.y + 'px');
+  };
+
+  const step = (p: { x: number; y: number }, ease: number, dt: number) => {
+    const k = 1 - Math.pow(1 - ease, dt / 16.67);
+    p.x += (tx - p.x) * k; p.y += (ty - p.y) * k;
+    if (Math.abs(tx - p.x) < 0.1 && Math.abs(ty - p.y) < 0.1) { p.x = tx; p.y = ty; return true; }
+    return false;
+  };
+
+  const tick = (t: number) => {
+    const dt = last ? Math.min(t - last, 64) : 16;
+    last = t;
+    const dotDone = step(d, DOT_EASE, dt);
+    const px = r.x, py = r.y;
+    const ringDone = step(r, RING_EASE, dt);
+    const speed = Math.hypot(r.x - px, r.y - py) / dt * 16.67; // px por frame de 60fps
+    const target = 1 + Math.min(speed * SCALE_SENS, SCALE_MAX);
+    scale += (target - scale) * (1 - Math.pow(1 - SCALE_EASE, dt / 16.67));
+    const scaleDone = Math.abs(scale - 1) < 0.002;
+    if (scaleDone && ringDone) scale = 1;
+    render();
+    if (dotDone && ringDone && scaleDone) { raf = 0; last = 0; return; }
+    raf = requestAnimationFrame(tick);
+  };
+
   addEventListener('pointermove', (e) => {
-    cursor.style.transform = `translate(${e.clientX}px, ${e.clientY}px)`;
-    cursor.classList.toggle('big', !!(e.target as Element | null)?.closest?.('a, button'));
-    document.body.style.setProperty('--mx', e.clientX + 'px');
-    document.body.style.setProperty('--my', e.clientY + 'px');
+    tx = e.clientX; ty = e.clientY;
+    if (!dot.classList.contains('on')) {
+      d.x = r.x = tx; d.y = r.y = ty;
+      dot.classList.add('on'); ring.classList.add('on');
+    }
+    ring.classList.toggle('big', !!(e.target as Element | null)?.closest?.('a, button'));
+    if (reduce) { d.x = r.x = tx; d.y = r.y = ty; scale = 1; render(); return; }
+    if (!raf) raf = requestAnimationFrame(tick);
+  });
+  document.documentElement.addEventListener('pointerleave', () => {
+    dot.classList.remove('on'); ring.classList.remove('on');
   });
 </script>

@@ -10,7 +10,7 @@ import Chips from './Chips.astro';
     <div class="p-sticky">
       <div class="wrap"><h2>Projetos</h2></div>
       <div class="projs">
-        <article class="proj">
+        <article class="proj glow-card">
           <span class="n">01</span>
           <div>
             <h3>Sistema de Indicações | Faculdade Uniguaçu</h3>
@@ -30,7 +30,7 @@ import Chips from './Chips.astro';
             </svg>
           </figure>
         </article>
-        <article class="proj">
+        <article class="proj glow-card">
           <span class="n">02</span>
           <div>
             <h3>Landing pages | Faculdade Uniguaçu</h3>
@@ -54,7 +54,7 @@ import Chips from './Chips.astro';
             </svg>
           </figure>
         </article>
-        <article class="proj">
+        <article class="proj glow-card">
           <span class="n">03</span>
           <div>
             <h3>Aplicativo de consultoria fitness</h3>
@@ -65,7 +65,7 @@ import Chips from './Chips.astro';
             <Image class="shot phone" src={consultoria} width={220} densities={[1, 2]} format="avif" loading="lazy" alt="Tela inicial do app: treino do dia e checklist de refeições" />
           </figure>
         </article>
-        <article class="proj">
+        <article class="proj glow-card">
           <span class="n">04</span>
           <div>
             <h3>Costs</h3>
@@ -83,13 +83,13 @@ import Chips from './Chips.astro';
 
 <style>
   /* Scroll horizontal travado: a seção fica presa (sticky) e o scroll vertical move o trilho de lado */
-  .p-hwrap { height: calc(var(--n, 4) * 85vh); }
-  .p-sticky { position: sticky; top: 0; height: 100vh; overflow: hidden; display: flex; flex-direction: column; justify-content: center; }
+  .p-hwrap { height: calc(var(--n, 4) * 20vh + 100vh); }
+  .p-sticky { position: sticky; top: var(--nav-h); height: calc(100vh - var(--nav-h)); overflow: hidden; display: flex; flex-direction: column; justify-content: center; }
   .p-sticky h2 { margin-bottom: 28px; }
   /* Recuo esquerdo alinhado ao .wrap (máx. 1320px centralizado) */
   .projs { --gut: max(clamp(16px, 4vw, 56px), calc((100vw - 1320px) / 2 + 56px)); display: flex; gap: 24px; will-change: transform; padding: 8px 0 0 var(--gut); }
   .projs::after { content: ""; flex: 0 0 calc(var(--gut) - 24px); }
-  .proj { flex: 0 0 min(520px, 60vw, calc((100vh - 420px) * 1.25)); display: flex; flex-direction: column; gap: 20px; padding-top: 24px; border-top: 2px solid rgba(var(--acc-rgb),.5); }
+  .proj { flex: 0 0 min(520px, 60vw, calc((100vh - 420px) * 1.25)); display: flex; flex-direction: column; gap: 20px; padding: 24px; background: var(--bg); border-top: 2px solid rgba(var(--acc-rgb),.5); border-radius: 0 0 18px 18px; }
   .proj .media { order: -1; }
   .proj .n { font: 500 13px/1 var(--mono); color: var(--acc); }
   .proj h3 { margin: 0 0 12px; font: 800 clamp(1.6rem, 3vw, 2.4rem)/1 var(--fd); letter-spacing: -.04em; transition: color .3s; }

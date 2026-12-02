@@ -15,7 +15,7 @@ const groups = [
   </div>
   <div class="stack">
     {groups.map((g) => (
-      <div class="card">
+      <div class="card glow-card">
         <h3>{g.title}</h3>
         <ul>{g.items.map((i) => <li>{i}</li>)}</ul>
       </div>
@@ -28,7 +28,7 @@ const groups = [
   .stack-intro p { margin: 0 0 12px; color: var(--muted); font-size: 18px; line-height: 1.6; }
   .stack-intro p:last-child { margin-bottom: 0; }
   .stack { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
-  .stack .card { position: relative; overflow: hidden; border-top: 2px solid var(--acc); background: linear-gradient(180deg, rgba(var(--acc-rgb),.07), transparent 55%), var(--card); transition: border-color .3s, box-shadow .3s, transform .3s; }
+  .stack .card { border-top: 2px solid var(--acc); background: linear-gradient(180deg, rgba(var(--acc-rgb),.07), transparent 55%), var(--bg); transition: border-color .3s, box-shadow .3s, transform .3s; }
   .stack .card:hover { border-color: rgba(var(--acc-rgb),.45); border-top-color: var(--acc); box-shadow: 0 0 32px rgba(var(--acc-rgb),.12); transform: translateY(-4px); }
   .stack h3 { font: 700 22px/1 var(--fd); letter-spacing: -.02em; margin: 0 0 18px; color: var(--acc); }
   .stack ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }

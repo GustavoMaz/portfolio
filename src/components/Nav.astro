@@ -1,25 +1,72 @@
 ---
 const links = [
+  { href: '#sobre', label: 'Sobre' },
   { href: '#projetos', label: 'Projetos' },
   { href: '#stack', label: 'Stack' },
-  { href: '#sobre', label: 'Sobre' },
   { href: '#experiencia', label: 'Experiência' },
   { href: '#contato', label: 'Contato' },
 ];
 ---
 
-<nav class="wrap nav" aria-label="Principal">
-  <a class="logo" href="#topo">gm<span>.</span></a>
-  {links.map((l) => <a href={l.href}>{l.label}</a>)}
-</nav>
+<div class="nav-bar">
+  <nav class="wrap nav" aria-label="Principal">
+    <a class="logo" href="#topo">gm<span>.</span></a>
+    {links.map((l) => <a href={l.href}>{l.label}</a>)}
+  </nav>
+</div>
 
 <style>
-  .nav { display: flex; align-items: center; gap: 28px; padding-block: 26px; font-size: 15px; }
+  .nav-bar {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(14,14,15,.72);
+    -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+    border-bottom: 1px solid transparent;
+    transition: border-color .3s;
+  }
+  .nav-bar.scrolled { border-bottom-color: rgba(255,255,255,.08); }
+  .nav { display: flex; align-items: center; gap: 28px; height: var(--nav-h); font-size: 15px; }
   .logo { font: 800 20px/1 var(--fd); letter-spacing: -.04em; margin-right: auto; text-decoration: none; }
   .logo span { color: var(--acc); }
-  .nav a:not(.logo) { text-decoration: none; color: var(--muted); }
+  .nav a:not(.logo) { position: relative; text-decoration: none; color: var(--muted); transition: color .25s; }
   .nav a:not(.logo):hover { color: var(--fg); }
+  .nav a:not(.logo)::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: -6px; height: 2px; border-radius: 2px;
+    background: var(--acc); box-shadow: 0 0 12px rgba(var(--acc-rgb),.6);
+    transform: scaleX(0); transition: transform .3s;
+  }
+  .nav a[aria-current="true"] { color: var(--fg); }
+  .nav a[aria-current="true"]::after { transform: scaleX(1); }
   @media (max-width: 900px) {
     .nav a:not(.logo) { display: none; }
   }
 </style>
+
+<script>
+  /* Seção ativa: dentre as seções cujo topo já passou da linha abaixo da navbar, a mais abaixo na página
+     (a ordem dos links não é a ordem do DOM, por isso compara posições e não índices) */
+  const bar = document.querySelector<HTMLElement>('.nav-bar')!;
+  const links = [...bar.querySelectorAll<HTMLAnchorElement>('a:not(.logo)')];
+  const sections = links.map((a) => document.querySelector<HTMLElement>(a.hash)!);
+  const last = sections.reduce((a, b) => (a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? b : a));
+  let ticking = false;
+  const update = () => {
+    ticking = false;
+    const line = bar.offsetHeight + innerHeight * 0.25;
+    let active: HTMLElement | null = null, best = -Infinity;
+    for (const s of sections) {
+      const top = s.getBoundingClientRect().top;
+      if (top <= line && top > best) { best = top; active = s; }
+    }
+    // Fim da página: força a última seção (Contato pode ser curta demais para cruzar a linha)
+    if (innerHeight + scrollY >= document.documentElement.scrollHeight - 2) active = last;
+    links.forEach((a, i) => {
+      if (sections[i] === active) a.setAttribute('aria-current', 'true');
+      else a.removeAttribute('aria-current');
+    });
+    bar.classList.toggle('scrolled', scrollY > 4);
+  };
+  const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+  addEventListener('scroll', onScroll, { passive: true });
+  addEventListener('resize', onScroll);
+  update();
+</script>
