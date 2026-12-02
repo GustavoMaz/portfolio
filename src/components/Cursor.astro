@@ -17,7 +17,7 @@
 
   /* Esconde o cursor nativo em tudo (inclusive elementos com cursor: pointer/text) */
   @media (pointer: fine) { :global(html), :global(html *) { cursor: none !important; } }
-  @media (pointer: coarse) { .cursor-ring, .cursor-dot { display: none; } }
+  @media not (pointer: fine) { .cursor-ring, .cursor-dot { display: none; } }
 </style>
 
 <script>
@@ -67,6 +67,7 @@
   };
 
   addEventListener('pointermove', (e) => {
+    if (e.pointerType !== 'mouse') return; // toque/caneta não move cursor, grade nem brilho
     tx = e.clientX; ty = e.clientY;
     if (!dot.classList.contains('on')) {
       d.x = r.x = tx; d.y = r.y = ty;

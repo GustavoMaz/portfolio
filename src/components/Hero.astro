@@ -1,9 +1,9 @@
 <header class="wrap hero" id="topo">
-  <div class="stage" aria-hidden="true"></div>
-  <h1><span>Gustavo</span> <span><em>Mazurkiewitz</em></span></h1>
-  <p class="title">Desenvolvedor Web</p>
-  <p class="sub">Desenvolvimento de sistemas, aplicações e experiências digitais.</p>
-  <div class="ctas"><a class="btn" href="#projetos">Ver projetos</a><a class="btn ghost" href="#contato">Contato</a></div>
+  <div class="stage" aria-hidden="true" data-reveal></div>
+  <h1><span data-reveal>Gustavo</span> <span data-reveal><em>Mazurkiewitz</em></span></h1>
+  <p class="title" data-reveal>Desenvolvedor Web</p>
+  <p class="sub" data-reveal>Desenvolvimento de sistemas, aplicações e experiências digitais.</p>
+  <div class="ctas" data-reveal><a class="btn" href="#projetos">Ver projetos</a><a class="btn ghost" href="#contato">Contato</a></div>
 </header>
 
 <style>
@@ -69,7 +69,7 @@
     };
     new ResizeObserver(size).observe(stage);
     const ptr = { x: 0, y: 0 };
-    addEventListener('pointermove', (e) => { ptr.x = e.clientX / innerWidth * 2 - 1; ptr.y = e.clientY / innerHeight * 2 - 1; });
+    addEventListener('pointermove', (e) => { if (e.pointerType !== 'mouse') return; ptr.x = e.clientX / innerWidth * 2 - 1; ptr.y = e.clientY / innerHeight * 2 - 1; });
     const tick = (t: number) => {
       requestAnimationFrame(tick);
       if (document.hidden) return;

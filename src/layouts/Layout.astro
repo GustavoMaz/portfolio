@@ -16,6 +16,10 @@ const { title, description } = Astro.props;
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{title}</title>
+    <script is:inline>
+      /* Liga o estado escondido do reveal antes do primeiro paint (evita piscar); pula com reduced motion */
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('js-reveal');
+    </script>
     <meta name="description" content={description} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -30,7 +34,9 @@ const { title, description } = Astro.props;
       <slot />
     </main>
     <Cursor />
+    <script>import '../scripts/smooth-scroll';</script>
     <script>import '../scripts/card-glow';</script>
+    <script>import '../scripts/reveal';</script>
   </body>
 </html>
 
@@ -44,5 +50,5 @@ const { title, description } = Astro.props;
     transition: opacity .4s;
   }
   /* Grade apaga enquanto o cursor está sobre um card com brilho (.glow-card) */
-  :global(body:has(.glow-card:hover)) .glow { opacity: 0; }
+  @media (hover: hover) and (pointer: fine) { :global(body:has(.glow-card:hover)) .glow { opacity: 0; } }
 </style>

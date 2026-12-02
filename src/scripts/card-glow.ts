@@ -26,7 +26,7 @@ const frame = () => {
   lastKey = key;
 };
 
-addEventListener('pointermove', (e) => { px = e.clientX; py = e.clientY; }, { passive: true });
+addEventListener('pointermove', (e) => { if (e.pointerType !== 'mouse') return; px = e.clientX; py = e.clientY; }, { passive: true });
 
 const io = new IntersectionObserver((entries) => {
   for (const en of entries) {

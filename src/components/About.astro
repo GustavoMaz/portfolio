@@ -4,8 +4,8 @@ import { Image } from 'astro:assets';
 ---
 
 <section class="wrap sec" id="sobre">
-  <h2>Sobre mim</h2>
-  <p class="kicker">Olá, eu sou o Gustavo!</p>
+  <h2 data-reveal>Sobre mim</h2>
+  <p class="kicker" data-reveal>Olá, eu sou o Gustavo!</p>
   <div class="about-grid">
     <div class="about">
       <p>Desde criança, sempre gostei muito de computadores, jogos e números. Aos 13 anos, comecei a explorar o desenvolvimento de jogos, criando meus próprios sprites e experimentando com programação. Foi por esse caminho que tive meus primeiros contatos com desenvolvimento e arte digital.</p>
@@ -14,7 +14,7 @@ import { Image } from 'astro:assets';
       <p>Hoje, curso Análise e Desenvolvimento de Sistemas na Universidade de Caxias do Sul e trabalho profissionalmente como desenvolvedor. No dia a dia, tenho contato com diferentes projetos e tecnologias, participando tanto do desenvolvimento de aplicações quanto de soluções voltadas à automação e otimização de processos.</p>
       <p>Gosto de entender como as coisas funcionam, experimentar novas tecnologias e encontrar maneiras de resolver problemas por meio da programação. Atualmente, também tenho explorado cada vez mais o desenvolvimento fullstack, aplicações mobile e as possibilidades da inteligência artificial no desenvolvimento de software.</p>
     </div>
-    <figure class="portrait">
+    <figure class="portrait" data-reveal>
       <Image src={portrait} alt="Retrato de Gustavo" width={240} densities={[1, 2]} format="avif" loading="lazy" decoding="async" />
       <i aria-hidden="true"></i><i aria-hidden="true"></i>
     </figure>

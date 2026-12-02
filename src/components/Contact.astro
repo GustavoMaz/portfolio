@@ -8,16 +8,15 @@ const links = [
 ---
 
 <section class="wrap contact" id="contato">
-  <h2>Vamos conversar?</h2>
-  <div class="intro">
+  <h2 data-reveal>Vamos conversar?</h2>
+  <div class="intro" data-reveal>
     <p>Gosto de conhecer novas ideias e projetos que envolvam tecnologia. Se você tem algo em mente, quer desenvolver uma solução ou simplesmente trocar uma ideia, fique à vontade para entrar em contato.</p>
   </div>
-  <a class="mail" href={`mailto:${email}`}>{email}</a>
-  <div class="ctas">
-    <button class="btn" type="button" data-copy={email}>Copiar e-mail</button>
+  <a class="mail" data-reveal href={`mailto:${email}`}>{email}</a>
+  <div class="ctas" data-reveal>
     {links.map((l) => <a class="btn ghost" href={l.href} target="_blank" rel="noopener">{l.label}</a>)}
   </div>
-  <div class="foot"><span>© 2026 Gustavo Mazurkiewitz</span><span>Três Coroas, Rio Grande do Sul, Brasil</span></div>
+  <div class="foot" data-reveal><span>© 2026 Gustavo Mazurkiewitz</span><span>Três Coroas, Rio Grande do Sul, Brasil</span></div>
 </section>
 
 <style>
@@ -44,27 +43,26 @@ const links = [
   mail.innerHTML = [...text].map((c) => `<span aria-hidden="true">${c}</span>`).join('');
   const mailSpans = [...mail.querySelectorAll<HTMLElement>('span')];
 
-  /* Copiar e-mail */
-  const copyBtn = document.querySelector<HTMLButtonElement>('[data-copy]')!;
-  copyBtn.addEventListener('click', async () => {
-    const label = 'Copiar e-mail';
-    try { await navigator.clipboard.writeText(copyBtn.dataset.copy ?? ''); copyBtn.textContent = 'Copiado'; }
-    catch {
-      const sel = getSelection(), r = document.createRange();
-      r.selectNodeContents(mail); sel?.removeAllRanges(); sel?.addRange(r);
-      copyBtn.textContent = 'Selecionado, use Ctrl+C';
-    }
-    setTimeout(() => { copyBtn.textContent = label; }, 1800);
-  });
 
-  /* Ímã */
-  if (!reduce) addEventListener('pointermove', (e) => {
+  /* Ímã: mouse via pointermove; no toque usa touch events, que seguem disparando durante o scroll
+     (o pointermove de toque é cancelado assim que o navegador assume a rolagem) */
+  const magnet = (x: number, y: number) => {
     mailSpans.forEach((s) => {
       const r = s.getBoundingClientRect();
-      const dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2);
+      const dx = x - (r.left + r.width / 2), dy = y - (r.top + r.height / 2);
       const dist = Math.hypot(dx, dy);
       if (dist < 140) { const k = 1 - dist / 140; s.style.transform = `translate(${dx * k * .25}px, ${dy * k * .35}px)`; s.classList.add('hot'); }
       else if (s.classList.contains('hot')) { s.style.transform = ''; s.classList.remove('hot'); }
     });
-  });
+  };
+  const release = () => mailSpans.forEach((s) => { s.style.transform = ''; s.classList.remove('hot'); });
+  if (!reduce) {
+    addEventListener('pointermove', (e) => { if (e.pointerType !== 'touch') magnet(e.clientX, e.clientY); });
+    const onTouch = (e: TouchEvent) => { const t = e.touches[0]; if (t) magnet(t.clientX, t.clientY); };
+    addEventListener('touchstart', onTouch, { passive: true });
+    addEventListener('touchmove', onTouch, { passive: true });
+    /* Dedo saiu da tela: letras voltam ao lugar (sem isso ficariam presas no último ponto) */
+    addEventListener('touchend', release, { passive: true });
+    addEventListener('touchcancel', release, { passive: true });
+  }
 </script>

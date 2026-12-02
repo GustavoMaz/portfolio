@@ -11,7 +11,12 @@ const links = [
 <div class="nav-bar">
   <nav class="wrap nav" aria-label="Principal">
     <a class="logo" href="#topo">gm<span>.</span></a>
-    {links.map((l) => <a href={l.href}>{l.label}</a>)}
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Abrir menu">
+      <span></span><span></span>
+    </button>
+    <div class="nav-links" id="nav-links" data-lenis-prevent>
+      {links.map((l) => <a href={l.href}>{l.label}</a>)}
+    </div>
   </nav>
 </div>
 
@@ -21,31 +26,58 @@ const links = [
     background: rgba(14,14,15,.72);
     -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
     border-bottom: 1px solid transparent;
-    transition: border-color .3s;
+    transition: border-color .3s, background-color .3s;
   }
   .nav-bar.scrolled { border-bottom-color: rgba(255,255,255,.08); }
   .nav { display: flex; align-items: center; gap: 28px; height: var(--nav-h); font-size: 15px; }
   .logo { font: 800 20px/1 var(--fd); letter-spacing: -.04em; margin-right: auto; text-decoration: none; }
   .logo span { color: var(--acc); }
-  .nav a:not(.logo) { position: relative; text-decoration: none; color: var(--muted); transition: color .25s; }
-  .nav a:not(.logo):hover { color: var(--fg); }
-  .nav a:not(.logo)::after {
+  .nav-links { display: flex; gap: 28px; }
+  .nav-links a { position: relative; text-decoration: none; color: var(--muted); transition: color .25s; }
+  @media (hover: hover) and (pointer: fine) { .nav-links a:hover { color: var(--fg); } }
+  .nav-links a::after {
     content: ""; position: absolute; left: 0; right: 0; bottom: -6px; height: 2px; border-radius: 2px;
     background: var(--acc); box-shadow: 0 0 12px rgba(var(--acc-rgb),.6);
     transform: scaleX(0); transition: transform .3s;
   }
-  .nav a[aria-current="true"] { color: var(--fg); }
-  .nav a[aria-current="true"]::after { transform: scaleX(1); }
+  .nav-links a[aria-current="true"] { color: var(--fg); }
+  .nav-links a[aria-current="true"]::after { transform: scaleX(1); }
+
+  /* Botão hambúrguer: duas linhas que viram um X */
+  .nav-toggle { display: none; position: relative; width: 44px; height: 44px; margin-right: -10px; padding: 0; border: 0; background: none; color: var(--fg); cursor: pointer; }
+  .nav-toggle span { position: absolute; left: 11px; width: 22px; height: 2px; border-radius: 2px; background: currentColor; transition: transform .35s cubic-bezier(.2,.8,.2,1), background-color .25s; }
+  .nav-toggle span:first-child { top: 17px; }
+  .nav-toggle span:last-child { top: 25px; }
+  .nav-toggle[aria-expanded="true"] { color: var(--acc); }
+  .nav-toggle[aria-expanded="true"] span:first-child { transform: translateY(4px) rotate(45deg); }
+  .nav-toggle[aria-expanded="true"] span:last-child { transform: translateY(-4px) rotate(-45deg); }
+
   @media (max-width: 900px) {
-    .nav a:not(.logo) { display: none; }
+    .nav-toggle { display: block; }
+    .nav-bar.menu-open { background: var(--bg); border-bottom-color: rgba(255,255,255,.08); }
+    /* Painel em tela cheia abaixo da navbar (absolute em relação ao .nav-bar, que é sticky) */
+    .nav-links {
+      position: absolute; top: 100%; left: 0; right: 0; height: calc(100dvh - var(--nav-h));
+      flex-direction: column; gap: 0; overflow-y: auto; overscroll-behavior: contain;
+      padding: 16px max(clamp(16px, 4vw, 56px), env(safe-area-inset-right, 0px)) max(32px, env(safe-area-inset-bottom, 0px)) max(clamp(16px, 4vw, 56px), env(safe-area-inset-left, 0px));
+      background: var(--bg);
+      opacity: 0; visibility: hidden; translate: 0 -12px;
+      transition: opacity .3s, translate .4s cubic-bezier(.2,.8,.2,1), visibility 0s .4s;
+    }
+    .nav-bar.menu-open .nav-links { opacity: 1; visibility: visible; translate: none; transition: opacity .3s, translate .4s cubic-bezier(.2,.8,.2,1), visibility 0s; }
+    .nav-links a { padding: 18px 0; border-bottom: 1px solid var(--bd); font: 700 clamp(1.8rem, 8vw, 2.6rem)/1 var(--fd); letter-spacing: -.04em; color: var(--fg); }
+    .nav-links a::after { display: none; }
+    .nav-links a[aria-current="true"] { color: var(--acc); }
   }
 </style>
 
 <script>
+  import { lenis } from '../scripts/smooth-scroll';
+
   /* Seção ativa: dentre as seções cujo topo já passou da linha abaixo da navbar, a mais abaixo na página
      (a ordem dos links não é a ordem do DOM, por isso compara posições e não índices) */
   const bar = document.querySelector<HTMLElement>('.nav-bar')!;
-  const links = [...bar.querySelectorAll<HTMLAnchorElement>('a:not(.logo)')];
+  const links = [...bar.querySelectorAll<HTMLAnchorElement>('.nav-links a')];
   const sections = links.map((a) => document.querySelector<HTMLElement>(a.hash)!);
   const last = sections.reduce((a, b) => (a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? b : a));
   let ticking = false;
@@ -69,4 +101,29 @@ const links = [
   addEventListener('scroll', onScroll, { passive: true });
   addEventListener('resize', onScroll);
   update();
+
+  /* Menu mobile: trava o scroll da página (lenis.stop põe overflow: hidden no <html>) enquanto aberto */
+  const toggle = bar.querySelector<HTMLButtonElement>('.nav-toggle')!;
+  const panel = bar.querySelector<HTMLElement>('.nav-links')!;
+  const setOpen = (open: boolean) => {
+    bar.classList.toggle('menu-open', open);
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
+    if (open) lenis.stop(); else lenis.start();
+  };
+  const isOpen = () => bar.classList.contains('menu-open');
+  toggle.addEventListener('click', () => setOpen(!isOpen()));
+  /* Fecha antes do Lenis tratar a âncora (ele escuta no window e ignora scrollTo enquanto parado) */
+  panel.addEventListener('click', (e) => { if ((e.target as Element).closest('a')) setOpen(false); });
+  /* Logo: fecha o menu e volta ao scroll 0. O #topo (hero) fica abaixo da navbar sticky, então a âncora
+     pararia a uma navbar de distância do topo; stopPropagation impede o Lenis de rolar até ela. */
+  bar.querySelector<HTMLAnchorElement>('.logo')!.addEventListener('click', (e) => {
+    e.preventDefault(); e.stopPropagation();
+    setOpen(false);
+    lenis.scrollTo(0);
+  });
+  addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && isOpen()) { setOpen(false); toggle.focus(); }
+  });
+  matchMedia('(max-width: 900px)').addEventListener('change', (e) => { if (!e.matches && isOpen()) setOpen(false); });
 </script>
