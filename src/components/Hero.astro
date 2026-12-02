@@ -1,0 +1,57 @@
+<header class="wrap hero" id="topo">
+  <div class="stage" aria-hidden="true"></div>
+  <h1><span data-reveal>Gustavo</span> <span data-reveal><em>Mazurkiewitz</em></span></h1>
+  <p class="title" data-reveal>Desenvolvedor Web</p>
+  <p class="sub" data-reveal>Desenvolvimento de sistemas, aplicações e experiências digitais.</p>
+  <div class="ctas" data-reveal><a class="btn" href="#projetos">Ver projetos</a><a class="btn ghost" href="#contato">Contato</a></div>
+</header>
+
+<style>
+  .hero { position: relative; padding-block: 64px 120px; min-height: min(78vh, 760px); display: flex; flex-direction: column; justify-content: center; }
+  .hero .stage { position: absolute; right: -4%; top: 50%; transform: translateY(-50%); width: min(48vw, 600px); aspect-ratio: 1; opacity: .9; pointer-events: none; }
+  .hero > :not(.stage) { position: relative; }
+  .stage :global(canvas) { display: block; width: 100%; height: 100%; }
+  /* Reveal glitch do nó (classe .glitch posta em hero-knot.ts quando o canvas entra): fatias deslocadas, fantasma verde e uma linha de scan.
+     Anima só o canvas e o ::before, sem mexer no transform do .stage. */
+  .stage:global(.glitch) :global(canvas) { animation: glitch-in .95s steps(1, end) both; }
+  .stage:global(.glitch)::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: var(--acc); box-shadow: 0 0 22px 2px rgba(var(--acc-rgb), .7); animation: glitch-scan .95s cubic-bezier(.5, 0, .3, 1) both; }
+  @keyframes glitch-in {
+    0%   { opacity: 0; }
+    8%   { opacity: 1; clip-path: inset(42% 0 48% 0); translate: -7% 0; filter: drop-shadow(10px 0 0 rgba(var(--acc-rgb), .9)) brightness(1.8); }
+    18%  { clip-path: inset(8% 0 76% 0); translate: 6% 0; filter: drop-shadow(-10px 0 0 rgba(var(--acc-rgb), .8)) brightness(1.4); }
+    28%  { opacity: 0; clip-path: inset(0); translate: 0 0; filter: none; }
+    36%  { opacity: 1; clip-path: inset(60% 0 12% 0); translate: 5% 0; filter: drop-shadow(8px 0 0 rgba(var(--acc-rgb), .9)) hue-rotate(-10deg); }
+    48%  { clip-path: inset(22% 0 52% 0); translate: -4% 0; filter: drop-shadow(-8px 0 0 rgba(var(--acc-rgb), .7)); }
+    58%  { clip-path: inset(0); translate: 3% 0; filter: drop-shadow(6px 0 0 rgba(var(--acc-rgb), .8)) brightness(1.5); }
+    68%  { opacity: .2; translate: -2% 0; filter: drop-shadow(-4px 0 0 rgba(var(--acc-rgb), .6)); }
+    76%  { opacity: 1; clip-path: inset(70% 0 6% 0); translate: 2% 0; filter: drop-shadow(4px 0 0 rgba(var(--acc-rgb), .6)); }
+    86%  { clip-path: inset(0); translate: -1% 0; filter: drop-shadow(3px 0 0 rgba(var(--acc-rgb), .5)); }
+    100% { opacity: 1; clip-path: inset(0); translate: 0 0; filter: none; }
+  }
+  @keyframes glitch-scan {
+    0%   { top: 0; opacity: 0; }
+    10%  { opacity: 1; }
+    85%  { opacity: 1; }
+    100% { top: calc(100% - 3px); opacity: 0; }
+  }
+  .stage:global(.nogl)::after { content: ""; position: absolute; inset: 18%; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff 0 4%, rgb(var(--acc-rgb)) 30%, #111 70%); }
+  .hero h1 { font: 800 clamp(2.5rem, 8.2vw, 8rem)/.9 var(--fd); letter-spacing: -.05em; margin: 0; }
+  .hero h1 span { display: block; }
+  .hero h1 em { font-style: normal; color: var(--acc); }
+  .hero .title { display: flex; align-items: center; gap: 16px; margin: 28px 0 0; font: 700 clamp(1.5rem, 3.6vw, 2.8rem)/1 var(--fd); letter-spacing: -.03em; }
+  .hero .title::before { content: ""; width: clamp(28px, 5vw, 64px); height: 3px; border-radius: 3px; background: var(--acc); box-shadow: 0 0 18px rgba(var(--acc-rgb),.6); flex: none; }
+  .hero .sub { margin: 20px 0 0; max-width: 34ch; color: var(--muted); font-size: clamp(17px, 1.6vw, 20px); line-height: 1.5; }
+  .hero .ctas { margin-top: 40px; }
+  @media (max-width: 900px) {
+    .hero { min-height: 0; padding-top: 0; }
+    .hero .stage { position: relative; right: auto; top: auto; transform: none; width: min(80vw, 340px); margin: 0 auto 8px; }
+  }
+</style>
+
+<script>
+  /* three.js (~500 kB) carrega sob demanda depois do primeiro paint, sem travar a thread principal no load */
+  const stage = document.querySelector<HTMLElement>('.stage')!;
+  const load = () => import('../scripts/hero-knot').then((m) => m.initKnot(stage));
+  if ('requestIdleCallback' in window) requestIdleCallback(load, { timeout: 1500 });
+  else setTimeout(load, 200);
+</script>

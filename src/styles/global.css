@@ -1,0 +1,95 @@
+/* Direção A (Sinal), versão Narrativa refinada. */
+:root {
+  --nav-h: 76px;
+  --bg: #0e0e0f; --card: #17171a; --fg: #f2f2f0; --muted: #8d8d94; --acc: #c6ff3d; --acc-rgb: 198,255,61;
+  --line: rgba(255,255,255,.025); --bd: rgba(255,255,255,.08);
+  --fd: "Bricolage Grotesque", "Arial Black", system-ui, sans-serif; --fb: "DM Sans", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+  color-scheme: dark;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; background-color: var(--bg); color: var(--fg); font: 400 17px/1.6 var(--fb); overflow-x: clip;
+  /* Máscara da grade: quase some no centro (área de leitura), cheia nas bordas */
+  --grid-fade: radial-gradient(ellipse 60% 70% at 50% 50%, rgba(0,0,0,.15), #000);
+}
+/* Grade de fundo em camada fixa para poder receber máscara */
+body::before {
+  content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 64px 64px;
+  -webkit-mask-image: var(--grid-fade); mask-image: var(--grid-fade);
+}
+a { color: inherit; }
+/* Seleção de texto no verde do site, com texto escuro para contraste */
+::selection { background: var(--acc); color: #0e0e0f; }
+:focus-visible { outline: 2px solid var(--acc); outline-offset: 3px; }
+.wrap {
+  width: min(1320px, 100%); margin-inline: auto;
+  padding-left: max(clamp(16px, 4vw, 56px), env(safe-area-inset-left, 0px));
+  padding-right: max(clamp(16px, 4vw, 56px), env(safe-area-inset-right, 0px));
+}
+main { position: relative; z-index: 1; padding-bottom: 80px; }
+
+/* Peças compartilhadas entre seções */
+.lab { font: 500 12px/1.3 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+/*
+  From Uiverse.io by adamgiebl - https://uiverse.io/adamgiebl/pink-chicken-70
+  MIT License, Copyright (c) adamgiebl (Adam Giebl)
+  Adaptado: faixa inclinada (::before) cobre o botão e desliza pra direita no hover,
+  revelando o fundo. Sem <span> interno: isolation + z-index:-1 põem a faixa
+  entre o fundo e o texto.
+*/
+.btn { position: relative; isolation: isolate; overflow: hidden; display: inline-flex; align-items: center; gap: 10px; padding: 15px 24px; border-radius: 14px; background: var(--fg); color: #0e0e0f; font: 700 16px/1 var(--fb); text-decoration: none; border: 0; cursor: pointer; transition: transform .2s, color .4s, border-color .4s; }
+.btn::before { content: ""; position: absolute; top: 0; left: -10%; z-index: -1; width: 120%; height: 100%; background: var(--acc); transform: skew(30deg); transition: transform .4s cubic-bezier(.3, 1, .8, 1); }
+@media (hover: hover) and (pointer: fine) { .btn:hover::before { transform: translate3d(100%, 0, 0); } }
+.btn:active { transform: scale(.95); }
+/* Hover revela branco (igual ao primário), nunca o verde do estado padrão do primário */
+.btn.ghost { background: var(--fg); color: var(--fg); border: 1px solid rgba(255,255,255,.18); }
+.btn.ghost::before { background: var(--bg); }
+@media (hover: hover) and (pointer: fine) { .btn.ghost:hover { color: #0e0e0f; border-color: transparent; } }
+.ctas { display: flex; flex-wrap: wrap; gap: 12px; }
+.sec { padding-bottom: 120px; scroll-margin-top: calc(var(--nav-h) + 20px); }
+/* Véu escuro com bordas em fade atrás do texto de todas as seções, para a grade não atrapalhar a leitura */
+.sec, .contact, .hero { position: relative; isolation: isolate; }
+.sec::before, .contact::before, .hero::before {
+  content: ""; position: absolute; z-index: -1; top: -96px; bottom: 24px; left: 0; width: min(100%, 1280px); pointer-events: none;
+  background: rgba(14,14,15,.82);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 70%, transparent), linear-gradient(transparent, #000 18%, #000 82%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 70%, transparent), linear-gradient(transparent, #000 18%, #000 82%, transparent);
+  mask-composite: intersect;
+}
+.hero::before { top: 0; bottom: 0; width: min(100%, 900px); }
+.sec h2 { font: 700 clamp(2rem, 4.4vw, 3.6rem)/1 var(--fd); letter-spacing: -.04em; margin: 0 0 32px; }
+/* Traço verde antes do h2 das seções, ecoando o .title do hero */
+.sec h2::before { content: ""; display: block; width: 48px; height: 3px; margin: 0 0 18px; border-radius: 3px; background: var(--acc); box-shadow: 0 0 18px rgba(var(--acc-rgb),.6); }
+/* Subtítulo abaixo do h2 de cada seção */
+.sec .kicker { margin: -16px 0 36px; font: 500 clamp(1.1rem, 1.8vw, 1.4rem)/1.3 var(--fd); letter-spacing: -.01em; color: var(--acc); }
+.card { background: var(--card); border: 1px solid rgba(255,255,255,.07); border-radius: 22px; padding: 26px; min-width: 0; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chips span { padding: 6px 12px; border-radius: 999px; background: rgba(var(--acc-rgb),.08); border: 1px solid rgba(var(--acc-rgb),.22); color: #dfffa0; font-size: 14px; line-height: 1.4; }
+.txt p { margin: 0 0 14px; color: var(--muted); }
+.txt p:last-child { margin-bottom: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+
+/* Cards com brilho (Projetos, Stack): --gx/--gy e --bx/--by vêm de src/scripts/card-glow.ts */
+.glow-card { position: relative; isolation: isolate; overflow: hidden; }
+/* Brilho borrado e sutil que acompanha o cursor dentro do card */
+.glow-card::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(320px circle at var(--gx, 50%) var(--gy, 50%), rgba(var(--acc-rgb),.07), transparent 70%); filter: blur(24px); opacity: 0; transition: opacity .4s; }
+@media (hover: hover) and (pointer: fine) { .glow-card:hover::before { opacity: 1; } }
+/* Borda que acende do lado mais próximo da esfera do cursor (dentro ou fora do card) */
+.glow-card::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; border-radius: inherit; padding: 1px; background: radial-gradient(280px circle at var(--bx, -999px) var(--by, -999px), rgba(var(--acc-rgb),.8), transparent 70%); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
+
+/* Reveal no scroll (ver scripts/reveal.ts). Usa as propriedades opacity/translate via animation,
+   sem mexer em transform nem transition, para não brigar com os hovers dos cards e botões. */
+.js-reveal [data-reveal]:not(.is-in) { opacity: 0; }
+.js-reveal [data-reveal].is-in { animation: reveal .9s cubic-bezier(.2, .8, .2, 1) var(--reveal-delay, 0ms) both; }
+@keyframes reveal {
+  from { opacity: 0; translate: 0 32px; }
+  to { opacity: 1; translate: none; }
+}

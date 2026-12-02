@@ -1,0 +1,101 @@
+---
+import '../styles/global.css';
+import Cursor from '../components/Cursor.astro';
+import { getImage } from 'astro:assets';
+import portrait from '../assets/portrait.avif';
+
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const ogImage = new URL('/og-image.jpg', Astro.site).href;
+/* Retrato do JSON-LD em JPG (AVIF não é aceito por todos os crawlers) */
+const personImg = await getImage({ src: portrait, width: 600, height: 600, fit: 'cover', position: 'top', format: 'jpg', quality: 82 });
+
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'Gustavo Mazurkiewitz',
+  jobTitle: 'Desenvolvedor Web',
+  url: Astro.site?.href,
+  image: new URL(personImg.src, Astro.site).href,
+  address: { '@type': 'PostalAddress', addressLocality: 'Três Coroas', addressRegion: 'RS', addressCountry: 'BR' },
+  sameAs: [
+    'https://www.linkedin.com/in/gustavo-mazurkiewitz-665058301/',
+    'https://github.com/GustavoMaz',
+  ],
+};
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <script is:inline>
+      /* Liga o estado escondido do reveal antes do primeiro paint (evita piscar); pula com reduced motion */
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('js-reveal');
+    </script>
+    <meta name="description" content={description} />
+    <meta name="author" content="Gustavo Mazurkiewitz" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href={canonical} />
+    <meta name="theme-color" content="#0e0e0f" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
+    <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+
+    <meta property="og:type" content="profile" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content="Gustavo Mazurkiewitz" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Gustavo Mazurkiewitz, Desenvolvedor Web" />
+    <meta property="profile:first_name" content="Gustavo" />
+    <meta property="profile:last_name" content="Mazurkiewitz" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <script type="application/ld+json" set:html={JSON.stringify(person)} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap"
+    />
+  </head>
+  <body>
+    <div class="glow" aria-hidden="true"></div>
+    <main>
+      <slot />
+    </main>
+    <Cursor />
+    <script>import '../scripts/smooth-scroll';</script>
+    <script>import '../scripts/card-glow';</script>
+    <script>import '../scripts/reveal';</script>
+  </body>
+</html>
+
+<style>
+  .glow {
+    position: fixed; inset: 0; pointer-events: none; z-index: 0;
+    background-image: linear-gradient(rgba(var(--acc-rgb),.4) 1px, transparent 1px), linear-gradient(90deg, rgba(var(--acc-rgb),.4) 1px, transparent 1px);
+    background-size: 64px 64px;
+    -webkit-mask-image: radial-gradient(260px circle at var(--mx, -999px) var(--my, -999px), #000, transparent);
+    mask-image: radial-gradient(260px circle at var(--mx, -999px) var(--my, -999px), #000, transparent);
+    transition: opacity .4s;
+  }
+  /* Grade apaga enquanto o cursor está sobre um card com brilho (.glow-card) */
+  @media (hover: hover) and (pointer: fine) { :global(body:has(.glow-card:hover)) .glow { opacity: 0; } }
+</style>
