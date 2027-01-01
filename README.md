@@ -54,7 +54,7 @@ src/
 
 ## Deploy
 
-Cada push na `main` publica o site no GitHub Pages por meio do [GitHub Actions](.github/workflows/deploy.yml).
+Cada push na `main` publica o site no GitHub Pages por meio do [GitHub Actions](.github/workflows/astro.yml).
 
 ## Contato
 
